@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crack Margin Sentinel workbench</title>
+<meta name="claude:search" content="A clickable prototype of an oil trading desk workbench that tracks crack-spread exposure against limits. A trader pastes a trade recap, an LLM extracts the deal fields, and confirming it updates the exposure chart. An agent chat answers why exposure moved, runs stress tests and proposes hedges for approval. Looks like a financial newspaper dashboard with a teal and red palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a trading desk's live risk sheet, dense and exact
+   IDEA the morning risk bulletin a refinery's middle office prints, made live
+   PICTURE exposure by book against the limit line, the March book in the accent
+   COLOUR white ground, ink #14161a, deep teal #0b5d63, breach red #c0392b, amber #b7791f
+   TYPE Libre Caslon Text for the finding, Inter for everything else
+   LAYOUT laptop: title across, figure row, chart two-thirds + alerts; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#5b6268,#9aa7ad);--rule:light-dark(#dde1e3,#24323a);--teal:light-dark(#0b5d63,#4fb3ba);--tint:light-dark(#eef5f5,#122025);--red:light-dark(#c0392b,#ff7a6b);--amber:light-dark(#b7791f,#f0b44c);--panel:light-dark(#ffffff,#111b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;margin:0}
+h2{font-size:24px}
+.sub{color:var(--mute);font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--rule);background:var(--panel);cursor:pointer}
+button:hover{border-color:var(--teal)}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;font-size:13px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:18px}
+.brand{font-weight:700;color:var(--ink);font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap}
+.pill.warn{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}
+.pill.bad{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.pill.ok{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+#finding{font-size:clamp(26px,3.4vw,40px);max-width:24ch;text-wrap:balance}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0 24px;margin-top:22px}
+.fig1{border-top:2px solid var(--ink);padding-top:8px}
+.fig1 .l{font-size:13px;color:var(--mute)}
+.fig1 .v{font-size:clamp(24px,2.6vw,32px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig1 .d{font-size:13px;white-space:nowrap}
+.up{color:var(--red)}.dn{color:var(--teal)}
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;margin-top:28px}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+.ch{position:relative;height:300px}.ch svg{position:absolute;inset:0;width:100%;height:100%}
+.ch text{font-size:13px;fill:var(--mute)}
+.cap{font-weight:600;margin-bottom:4px}
+.alerts{list-style:none;margin:0;padding:0}
+.alerts li{border-top:1px solid var(--rule);padding:10px 0;font-size:14px}
+.alerts .t{color:var(--mute);font-size:13px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--ink);padding:6px 8px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:7px 8px 7px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <span><span class="brand">Crack Margin Sentinel</span> · Trading Workbench · Commercial and Supply</span>
+    <span>Sample data · refreshed <span id="clock">10:15</span> · <span id="statusPill" class="pill warn">Limit at 87%</span></span>
+  </div>
+  <h1 id="finding">March book is at 87% of its limit after an unhedged Arab Light cargo</h1>
+  <div class="figs" id="figs"></div>
+
+  <div class="main">
+    <section>
+      <div class="cap">Net crack exposure by delivery book, million barrels</div>
+      <div class="sub">Limit 2.0M bbl per book · dashed line is the 85% early-warning level</div>
+      <div class="ch" id="chart"><svg id="svg" role="img" aria-label="Exposure by book against limit"></svg></div>
+    </section>
+    <aside>
+      <div class="cap">Live alerts</div>
+      <ul class="alerts" id="alerts"></ul>
+      <div class="cap" style="margin-top:18px">Benchmark moves today, $/bbl</div>
+      <div class="scroll"><table><thead><tr><th>Benchmark</th><th class="n">Mar</th><th class="n">Change</th></tr></thead>
+      <tbody>
+        <tr><td>Dubai</td><td class="n">78.40</td><td class="n up">+1.20</td></tr>
+        <tr><td>Brent</td><td class="n">80.15</td><td class="n up">+1.05</td></tr>
+        <tr><td>Gasoline 92</td><td class="n">95.10</td><td class="n up">+0.30</td></tr>
+        <tr><td>Gasoil 10ppm</td><td class="n">99.85</td><td class="n up">+0.40</td></tr>
+      </tbody></table></div>
+    </aside>
+  </div>
+</div></header>
+
+<style>
+.recap{background:var(--tint)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:16px}
+@media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:130px;padding:12px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);font-size:16px;line-height:1.5;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ghost{font-size:13px;min-height:36px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;font-size:13px}
+.steps span{padding:4px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);background:var(--panel)}
+.steps span.on{border-color:var(--teal);color:var(--teal);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px 18px}
+.fields label{font-size:13px;color:var(--mute);display:block}
+.fields input{width:100%;border:1px solid var(--rule);border-radius:6px;padding:8px;background:var(--bg);font-size:16px}
+.fields input.miss{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--bg))}
+.empty{color:var(--mute);font-size:14px}
+.meta{font-size:13px;color:var(--mute);margin-top:10px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--rule);border-top-color:var(--teal);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{color:var(--red);font-size:13px}
+</style>
+<section class="band recap"><div class="wrap">
+  <h2>Capture a trade recap</h2>
+  <div class="sub">Paste the recap as the trader received it. The fine-tuned extraction model turns it into a deal row in <code>EXTRACTED_DEALS</code>; confirming books it to <code>PHYSICAL_DEALS</code> and the exposure refreshes.</div>
+  <div class="rgrid">
+    <div>
+      <label for="recapText" class="cap" style="display:block">Recap text</label>
+      <textarea id="recapText">Done: we bought 250 kb Murban, FOB Fujairah, Mar 18-20 laycan, Murban IFAD + 0.85, pricing Mar avg, 1% tol. Cpty ADNOC Trading.</textarea>
+      <div class="row">
+        <span class="sub">Samples:</span>
+        <button class="ghost" data-s="0">Crude purchase</button>
+        <button class="ghost" data-s="1">Gasoil sale</button>
+        <button class="ghost" data-s="2">Incomplete recap</button>
+      </div>
+      <div class="row"><button class="primary" id="extractBtn">Extract with LLM</button><span id="extractMsg" class="sub"></span></div>
+    </div>
+    <div>
+      <div class="steps" id="steps"><span>1 Inbox</span><span>2 LLM extracted</span><span>3 Trader confirmed</span><span>4 Exposure refreshed</span></div>
+      <div class="card" id="extractCard"><div class="empty">Extracted deal fields appear here. Missing fields are flagged for the trader to fill before booking.</div></div>
+    </div>
+  </div>
+  <div class="cap" style="margin-top:24px">Deals booked today</div>
+  <div class="scroll"><table id="dealTable"><thead><tr><th>Deal</th><th>Time</th><th>Grade</th><th>Side</th><th class="n">Volume, bbl</th><th>Book</th><th>Price basis</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.agrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:16px}
+@media(max-width:760px){.agrid{grid-template-columns:minmax(0,1fr)}}
+.chat{border:1px solid var(--rule);border-radius:8px;background:var(--panel);display:flex;flex-direction:column;height:520px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:88%;padding:10px 14px;border-radius:10px;font-size:14px;line-height:1.55}
+.m.u{align-self:flex-end;background:var(--tint);border:1px solid var(--rule)}
+.m.a{align-self:flex-start;border:1px solid var(--rule)}
+.tools{font-size:12.5px;color:var(--teal);margin-bottom:4px;font-weight:600}
+.m table{font-size:13px;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
+.chips button{font-size:13px;min-height:34px}
+.ask{display:flex;gap:8px;padding:12px 16px 16px}
+.ask input{flex:1;border:1px solid var(--rule);border-radius:6px;padding:0 12px;min-height:44px;font-size:16px;background:var(--bg)}
+.log li{font-size:13px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Ask the agent</h2>
+  <div class="sub">Scripted from this page's sample data. In Snowflake the answers come from a Cortex Agent using Cortex Analyst, stress-test and hedge tools, and Cortex Search over the risk policy.</div>
+  <div class="agrid">
+    <div class="chat">
+      <div class="msgs" id="msgs"></div>
+      <div class="chips" id="chips">
+        <button>Why did exposure jump?</button>
+        <button>What if Dubai rises $3?</button>
+        <button>What should I do?</button>
+        <button>What does the risk policy say?</button>
+      </div>
+      <form class="ask" id="askForm"><input id="askInput" placeholder="Ask about exposure, crack spread or hedges" autocomplete="off"><button class="primary" type="submit">Send</button></form>
+    </div>
+    <div>
+      <div class="cap">Proposed hedges</div>
+      <div class="scroll"><table id="hedgeTable"><thead><tr><th>Ticket</th><th>Instrument</th><th class="n">Volume, bbl</th><th>Status</th></tr></thead><tbody><tr><td colspan="4" class="empty">None yet. Ask the agent what to do.</td></tr></tbody></table></div>
+      <div class="cap" style="margin-top:20px">Audit log</div>
+      <ul class="alerts log" id="audit"></ul>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const LIMIT = 2.0, WARN = 0.85, LOSS_LIMIT = 5.0;
+const books = [
+  {k:'Jan', v:0.62}, {k:'Feb', v:1.18}, {k:'Mar', v:1.74}, {k:'Apr', v:0.96}, {k:'May', v:0.48}, {k:'Jun', v:0.30}
+];
+const st = {hedgedMar:2.04, crack:18.40, crackChg:-0.80, mtm:-1.9, deals:[
+  {id:'PH-2291', t:'09:40', grade:'Arab Light', side:'BUY', vol:1000000, book:'Mar', basis:'OSP + 0.35', src:'ETRM'},
+  {id:'PH-2288', t:'08:55', grade:'Gasoil 10ppm', side:'SELL', vol:480000, book:'Mar', basis:'Platts gasoil + 1.10', src:'ETRM'},
+  {id:'PH-2280', t:'08:10', grade:'Upper Zakum', side:'BUY', vol:600000, book:'Apr', basis:'OSP - 0.10', src:'ETRM'}
+], hedges:[], audit:[], pending:null, seq:2300, hseq:410};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mar = () => books.find(b => b.k === 'Mar');
+const util = () => mar().v / LIMIT;
+const risk = () => 1 / (1 + Math.exp(-(util() - 0.835) * 14));
+const fmtM = v => v.toFixed(2) + 'M';
+const pct = v => Math.round(v * 100) + '%';
+const now = () => { const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+
+function renderTop(){
+  const u = util(), r = risk(), hr = st.hedgedMar / (st.hedgedMar + mar().v);
+  const pill = document.getElementById('statusPill');
+  pill.textContent = 'Limit at ' + pct(u);
+  pill.className = 'pill ' + (u >= 1 ? 'bad' : u >= WARN ? 'warn' : 'ok');
+  document.getElementById('finding').textContent = u >= 1 ? 'March book is over its limit at ' + pct(u) + ' and needs a hedge now'
+    : u >= WARN ? 'March book is at ' + pct(u) + ' of its limit after an unhedged Arab Light cargo'
+    : 'March book is back inside its limit at ' + pct(u) + ' after the approved hedge';
+  const figs = [
+    ['3-2-1 crack, Mar', '$' + st.crack.toFixed(2), (st.crackChg < 0 ? '−$' : '+$') + Math.abs(st.crackChg).toFixed(2) + ' today', st.crackChg < 0 ? 'up' : 'dn'],
+    ['Net exposure, Mar book', fmtM(mar().v) + ' bbl', 'limit ' + LIMIT.toFixed(1) + 'M', ''],
+    ['MTM today, all books', (st.mtm < 0 ? '−$' : '$') + Math.abs(st.mtm).toFixed(1) + 'M', 'physical and paper', st.mtm < 0 ? 'up' : 'dn'],
+    ['Hedge ratio, Mar', pct(hr), 'target 75%', hr < 0.75 ? 'up' : 'dn'],
+    ['Breach risk, 3 days', pct(r), 'BREACH_RISK_MODEL', r > 0.5 ? 'up' : 'dn']
+  ];
+  document.getElementById('figs').innerHTML = figs.map(f => `<div class="fig1"><div class="l">${f[0]}</div><div class="v">${f[1]}</div><div class="d ${f[3]}">${f[2]}</div></div>`).join('');
+  document.getElementById('clock').textContent = now();
+}
+
+const svg = document.getElementById('svg');
+function draw(){
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const m = {l:36, r:12, t:16, b:28}, iw = W - m.l - m.r, ih = H - m.t - m.b, max = 3.0;
+  const y = v => m.t + ih - Math.min(v, max) / max * ih, bw = iw / books.length;
+  let s = '';
+  [0, 1, 2, 3].forEach(t => { s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`; });
+  books.forEach((b, i) => {
+    const x = m.l + i * bw + bw * 0.2, w = bw * 0.6, u = b.v / LIMIT;
+    const c = u >= 1 ? 'var(--red)' : b.k === 'Mar' ? 'var(--teal)' : 'color-mix(in srgb,var(--teal) 30%,var(--bg))';
+    s += `<rect x="${x}" y="${y(b.v)}" width="${w}" height="${y(0) - y(b.v)}" fill="${c}" rx="2"/>`;
+    s += `<text x="${x + w / 2}" y="${y(b.v) - 6}" text-anchor="middle" style="fill:var(--ink);font-weight:${b.k === 'Mar' ? 700 : 400}">${b.v.toFixed(2)}</text>`;
+    s += `<text x="${x + w / 2}" y="${H - 8}" text-anchor="middle">${b.k}</text>`;
+  });
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(LIMIT)}" y2="${y(LIMIT)}" stroke="var(--red)" stroke-width="2"/>`;
+  s += `<text x="${W - m.r}" y="${y(LIMIT) - 6}" text-anchor="end" style="fill:var(--red);font-weight:600">Limit 2.0</text>`;
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(LIMIT * WARN)}" y2="${y(LIMIT * WARN)}" stroke="var(--amber)" stroke-dasharray="5 5"/>`;
+  svg.innerHTML = s;
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+function renderAlerts(){
+  const list = [];
+  const u = util();
+  if (u >= 1) list.push(['now', `<b class="up">Limit breached</b> on the March book at ${pct(u)}. Head of Risk sign-off required.`]);
+  else if (u >= WARN) list.push(['now', `<b style="color:var(--amber)">Early warning</b>: March book at ${pct(u)} of limit; breach risk ${pct(risk())} within 3 days.`]);
+  else list.push(['now', `<b class="dn">Inside limit</b>: March book at ${pct(u)}.`]);
+  list.push(['09:41', 'Unhedged 1.0M bbl Arab Light (PH-2291) added to the March book.']);
+  list.push(['09:30', 'Dubai up $1.20 since open; gasoil up $0.40. Crack narrowed $0.80.']);
+  document.getElementById('alerts').innerHTML = list.map(a => `<li><span class="t">${a[0]}</span> · ${a[1]}</li>`).join('');
+}
+function renderDeals(){
+  document.querySelector('#dealTable tbody').innerHTML = st.deals.map(d => `<tr><td>${esc(d.id)}</td><td>${esc(d.t)}</td><td>${esc(d.grade)}</td><td>${esc(d.side)}</td><td class="n">${d.vol.toLocaleString()}</td><td>${esc(d.book)}</td><td>${esc(d.basis)}</td><td>${esc(d.src)}</td></tr>`).join('');
+}
+function renderHedges(){
+  const tb = document.querySelector('#hedgeTable tbody');
+  tb.innerHTML = st.hedges.length ? st.hedges.map(h => `<tr><td>${h.id}</td><td>${esc(h.ins)}</td><td class="n">${h.vol.toLocaleString()}</td><td><span class="pill ${h.status === 'Approved' ? 'ok' : 'warn'}">${h.status}</span></td></tr>`).join('')
+    : '<tr><td colspan="4" class="empty">None yet. Ask the agent what to do.</td></tr>';
+  document.getElementById('audit').innerHTML = st.audit.length ? st.audit.map(a => `<li><span class="t">${a[0]}</span> · ${esc(a[1])}</li>`).join('') : '<li class="empty">Agent actions and approvals are logged here.</li>';
+}
+function renderAll(){ renderTop(); draw(); renderAlerts(); renderDeals(); renderHedges(); }
+
+const samples = [
+  'Done: we bought 250 kb Murban, FOB Fujairah, Mar 18-20 laycan, Murban IFAD + 0.85, pricing Mar avg, 1% tol. Cpty ADNOC Trading.',
+  'Confirming we sold 300 kb gasoil 10ppm, CIF Jebel Ali, Mar 22-24 laycan, Platts gasoil + 1.25, pricing BL month avg, 5% tol.',
+  'Done Arab Medium FOB Ras Tanura, OSP - 0.20, pricing BL month avg Dubai. Vol and laycan tbc.'
+];
+document.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { document.getElementById('recapText').value = samples[+b.dataset.s]; document.getElementById('extractMsg').textContent = ''; }));
+
+const GRADES = ['Arab Light','Arab Medium','Arab Heavy','Arab Extra Light','Murban','Upper Zakum','Das','Oman','Dubai','Basrah Medium','Brent','WTI','Gasoil 10ppm','Gasoil','Gasoline 92','Gasoline','Jet'];
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function parse(t){
+  const f = {};
+  const g = GRADES.find(x => t.toLowerCase().includes(x.toLowerCase())); f.grade = g || '';
+  const side = t.match(/\b(bought|buy|purchased|sold|sell|sale)\b/i); f.buy_sell = side ? (/^(sold|sell|sale)$/i.test(side[1]) ? 'SELL' : 'BUY') : '';
+  const v = t.match(/(\d+(?:\.\d+)?)\s*(m|mm|k|kb)?\s*(bbls?|barrels)?\b/i);
+  const vol = t.match(/(\d+(?:\.\d+)?)\s*(mb|m|k|kb)\s*(bbls?|barrels)?|(\d[\d,]*)\s*(bbls?|barrels)/i);
+  if (vol){ if (vol[4]) f.volume_bbl = String(+vol[4].replace(/,/g,'')); else { const n = +vol[1], u = vol[2].toLowerCase(); f.volume_bbl = String(Math.round(n * (u === 'k' || u === 'kb' ? 1e3 : 1e6))); } } else f.volume_bbl = '';
+  const inc = t.match(/\b(FOB|CIF|CFR|DES|DAP)\b\s+([A-Z][a-zA-Z]+(?:\s[A-Z][a-zA-Z]+)?)/); f.incoterm = inc ? inc[1] : ''; f.load_port = inc ? inc[2] : '';
+  const lay = t.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*\s*(\d{1,2})\s*-\s*(\d{1,2})\s*laycan/i) || t.match(/laycan\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*\s*(\d{1,2})\s*-\s*(\d{1,2})/i);
+  f.laycan = lay ? `${lay[1]} ${lay[2]}-${lay[3]}` : '';
+  const mi = lay ? MON.findIndex(m => m.toLowerCase() === lay[1].slice(0,3).toLowerCase()) : -1;
+  f.delivery_month = mi >= 0 ? `2027-${String(mi + 1).padStart(2,'0')}` : '';
+  const pb = t.match(/\b(OSP|Murban IFAD|IFAD|Dated Brent|Platts gasoil|Platts|Dubai|Brent)\s*([+-])\s*(\d+(?:\.\d+)?)/i);
+  f.price_basis = pb ? pb[1] : ''; f.premium = pb ? (pb[2] === '-' ? '-' : '') + pb[3] : '';
+  const pp = t.match(/pricing\s+([^,.]+)/i); f.pricing_period = pp ? pp[1].trim() : '';
+  const tol = t.match(/(\d+(?:\.\d+)?)\s*%\s*tol/i); f.tolerance_pct = tol ? tol[1] : '';
+  return f;
+}
+const REQ = ['grade','buy_sell','volume_bbl','price_basis','delivery_month'];
+const LABELS = {grade:'Grade',buy_sell:'Buy or sell',volume_bbl:'Volume, bbl',incoterm:'Incoterm',load_port:'Port',laycan:'Laycan',price_basis:'Price basis',premium:'Premium, $/bbl',pricing_period:'Pricing period',tolerance_pct:'Tolerance, %',delivery_month:'Delivery month'};
+function setSteps(n){ document.querySelectorAll('#steps span').forEach((s, i) => s.classList.toggle('on', i < n)); }
+
+document.getElementById('extractBtn').addEventListener('click', () => {
+  const text = document.getElementById('recapText').value.trim(), msg = document.getElementById('extractMsg');
+  if (!text){ msg.innerHTML = '<span class="err">Paste a recap first.</span>'; return; }
+  const rid = 'RC-' + (++st.seq); setSteps(1);
+  msg.innerHTML = `<span class="spin"></span> ${rid} in RECAP_INBOX · calling PROCESS_RECAP with the fine-tuned model…`;
+  setTimeout(() => {
+    const f = parse(text); st.pending = {rid, f, text};
+    const miss = REQ.filter(k => !f[k]);
+    setSteps(2);
+    msg.textContent = miss.length ? `${rid} extracted with ${miss.length} missing field${miss.length > 1 ? 's' : ''}.` : `${rid} extracted in 0.9 s. All required fields found.`;
+    document.getElementById('extractCard').innerHTML = `<div class="fields">${Object.keys(LABELS).map(k => `<div><label for="f_${k}">${LABELS[k]}${REQ.includes(k) ? ' *' : ''}</label><input id="f_${k}" value="${esc(f[k])}" class="${REQ.includes(k) && !f[k] ? 'miss' : ''}"></div>`).join('')}
+      <div><label for="f_book">Book</label><select id="f_book" style="width:100%;min-height:40px;border:1px solid var(--rule);border-radius:6px;background:var(--bg)">${books.map(b => `<option ${b.k === (MON[(+f.delivery_month.slice(5,7) || 3) - 1]) ? 'selected' : ''}>${b.k}</option>`).join('')}</select></div></div>
+      <div class="row"><button class="primary" id="confirmBtn">Confirm and book</button><button id="rejectBtn">Reject</button><span id="confMsg"></span></div>
+      <div class="meta">Model: CRACK_RECAP_EXTRACTOR (fine-tuned) · written to EXTRACTED_DEALS · fields marked * are required</div>`;
+    document.getElementById('confirmBtn').addEventListener('click', confirmDeal);
+    document.getElementById('rejectBtn').addEventListener('click', () => { st.pending = null; setSteps(0); document.getElementById('extractCard').innerHTML = '<div class="empty">Recap rejected and marked REJECTED in RECAP_INBOX.</div>'; msg.textContent = ''; });
+  }, 1100);
+});
+document.getElementById('extractCard').addEventListener('input', e => { if (e.target.classList.contains('miss') && e.target.value.trim()) e.target.classList.remove('miss'); });
+
+function confirmDeal(){
+  const val = k => document.getElementById('f_' + k).value.trim();
+  const miss = REQ.filter(k => !val(k));
+  REQ.forEach(k => document.getElementById('f_' + k).classList.toggle('miss', !val(k)));
+  const vol = +val('volume_bbl');
+  if (miss.length || !(vol > 0)){ document.getElementById('confMsg').innerHTML = `<span class="err">Fill ${miss.map(k => LABELS[k]).join(', ') || 'a valid volume'} before booking.</span>`; return; }
+  const bk = document.getElementById('f_book').value, side = val('buy_sell').toUpperCase();
+  const isProduct = /gasoil|gasoline|jet/i.test(val('grade'));
+  const delta = (side === 'BUY' ? 1 : -1) * (isProduct ? -1 : 1) * vol / 1e6;
+  const b = books.find(x => x.k === bk); b.v = Math.max(0, +(b.v + delta).toFixed(3));
+  const id = 'PH-' + (st.seq + 100);
+  st.deals.unshift({id, t:now(), grade:val('grade'), side, vol, book:bk, basis:(val('price_basis') + ' ' + (val('premium') ? (val('premium').startsWith('-') ? '- ' + val('premium').slice(1) : '+ ' + val('premium')) : '')).trim(), src:'Recap ' + st.pending.rid});
+  st.audit.unshift([now(), `${st.pending.rid} confirmed as ${id}; ${bk} book exposure ${delta >= 0 ? '+' : ''}${delta.toFixed(2)}M bbl.`]);
+  st.pending = null; setSteps(4);
+  document.getElementById('extractCard').innerHTML = `<div><b>${id} booked</b> to the ${bk} book. Exposure ${delta >= 0 ? 'rose' : 'fell'} by ${Math.abs(delta).toFixed(2)}M bbl and the dashboard refreshed.</div><div class="meta">CONFIRM_RECAP_DEAL wrote PHYSICAL_DEALS · Dynamic Tables refreshed BOOK_EXPOSURE</div>`;
+  document.getElementById('extractMsg').textContent = '';
+  renderAll();
+  if (bk === 'Mar' && util() >= WARN) agentSay(`<div class="tools">Alert · Task + Alert on BOOK_EXPOSURE</div>New deal ${id} moved the March book to <b>${pct(util())}</b> of limit. Breach risk is now ${pct(risk())}. Ask me what to do.`);
+}
+
+const msgs = document.getElementById('msgs');
+function userSay(t){ msgs.insertAdjacentHTML('beforeend', `<div class="m u">${esc(t)}</div>`); msgs.scrollTop = msgs.scrollHeight; }
+function agentSay(h){ msgs.insertAdjacentHTML('beforeend', `<div class="m a">${h}</div>`); msgs.scrollTop = msgs.scrollHeight; }
+function think(){ msgs.insertAdjacentHTML('beforeend', '<div class="m a" id="thinking"><span class="spin"></span> Planning and calling tools…</div>'); msgs.scrollTop = msgs.scrollHeight; }
+
+function answer(q){
+  const s = q.toLowerCase(), e = mar().v;
+  if (/policy|rule|escalat/.test(s)){
+    return `<div class="tools">Cortex Search · RISK_POLICY_DOCS</div>Sample policy 4.2: at <b>85%</b> of a book limit the desk head is notified; above <b>90%</b> any new risk needs Head of Risk sign-off; a breach must be cured within one trading day and reported to the risk committee.`;
+  }
+  if (/why|jump|driver|change/.test(s)){
+    const recaps = st.deals.filter(d => d.src.startsWith('Recap') && d.book === 'Mar');
+    return `<div class="tools">Cortex Analyst · BOOK_EXPOSURE, PHYSICAL_DEALS, PRICE_CURVES</div>March book exposure is <b>${fmtM(e)} bbl</b>, up from 1.22M at the open. Drivers:
+      <table><tr><th>Driver</th><th class="n">Effect, bbl</th></tr>
+      <tr><td>PH-2291 Arab Light bought at 09:40, no hedge</td><td class="n up">+1.00M</td></tr>
+      <tr><td>PH-2288 gasoil sold, locks part of the margin</td><td class="n dn">−0.48M</td></tr>
+      ${recaps.map(d => `<tr><td>${esc(d.id)} ${esc(d.grade)} from recap</td><td class="n">${d.side === 'BUY' && !/gasoil|gasoline|jet/i.test(d.grade) ? '+' : '−'}${(d.vol / 1e6).toFixed(2)}M</td></tr>`).join('')}
+      ${st.hedges.filter(h => h.status === 'Approved').map(h => `<tr><td>${h.id} approved hedge</td><td class="n dn">−${(h.vol / 1e6).toFixed(2)}M</td></tr>`).join('')}</table>
+      Prices moved against you too: Dubai rose $1.20 while gasoil rose only $0.40, so the 3-2-1 crack narrowed $0.80 to $18.40.`;
+  }
+  if (/what if|stress|shock|rise|\$/.test(s)){
+    const n = +(s.match(/\$?\s*(\d+(?:\.\d+)?)/)?.[1] || 3), loss = e * n;
+    return `<div class="tools">Stress test tool · CRACK_MTM_MODEL v3 with Dubai +$${n}</div>If Dubai rises <b>$${n}</b> with products flat, the open March barrels lose about <b>$${loss.toFixed(1)}M</b> MTM. ${loss > LOSS_LIMIT ? `That is over the $${LOSS_LIMIT}M daily loss limit.` : `That stays inside the $${LOSS_LIMIT}M daily loss limit.`} Breach risk would rise to about ${pct(Math.min(0.97, risk() + n * 0.06))}.`;
+  }
+  if (/do|hedge|recommend|fix|reduce|should/.test(s)){
+    const target = 0.6 * LIMIT, need = +(e - target).toFixed(2);
+    if (need <= 0.05) return `<div class="tools">Hedge tool</div>The March book is at ${pct(util())}, inside the 60% target. No hedge needed now.`;
+    const dub = Math.round(need * 0.6 * 1e6 / 1e4) * 1e4, gas = Math.round(need * 0.4 * 1e6 / 1e4) * 1e4, id = 'HT-' + (++st.hseq);
+    st.hedges.unshift({id, ins:`Buy Dubai swap Mar ${(dub / 1e3).toFixed(0)} kb + sell gasoil swap Mar ${(gas / 1e3).toFixed(0)} kb`, vol:dub + gas, status:'Proposed'});
+    st.audit.unshift([now(), `Agent proposed ${id} (${((dub + gas) / 1e6).toFixed(2)}M bbl) to bring the March book to 60%.`]);
+    renderHedges();
+    return `<div class="tools">Hedge tool · Cortex Search: risk policy</div>To bring the March book from ${pct(util())} to 60% of limit, hedge about <b>${need.toFixed(2)}M bbl</b>:
+      <table><tr><th>Instrument</th><th class="n">Volume, bbl</th></tr><tr><td>Buy Dubai swap, Mar</td><td class="n">${dub.toLocaleString()}</td></tr><tr><td>Sell gasoil swap, Mar</td><td class="n">${gas.toLocaleString()}</td></tr></table>
+      Estimated execution cost about $${((dub + gas) * 0.05 / 1e3).toFixed(0)}k at a $0.05/bbl spread. ${util() >= 0.9 ? 'Above 90%, so policy 4.2 needs Head of Risk sign-off.' : 'Below 90%, so desk-head approval is enough under policy 4.2.'}
+      <div class="row"><button class="primary" data-approve="${id}">Approve and draft ticket</button><button data-reject="${id}">Decline</button></div>`;
+  }
+  return `<div class="tools">Agent</div>I can explain why exposure moved, stress-test a price move ("what if Dubai rises $2?"), propose a hedge, or check the risk policy.`;
+}
+function ask(q){
+  if (!q.trim()) return;
+  userSay(q); think();
+  setTimeout(() => { document.getElementById('thinking')?.remove(); agentSay(answer(q)); }, 900);
+}
+document.getElementById('chips').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+document.getElementById('askForm').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('askInput'); ask(i.value); i.value = ''; });
+msgs.addEventListener('click', e => {
+  const ap = e.target.dataset.approve, rj = e.target.dataset.reject;
+  if (!ap && !rj) return;
+  const h = st.hedges.find(x => x.id === (ap || rj)); if (!h || h.status !== 'Proposed') return;
+  e.target.parentElement.querySelectorAll('button').forEach(b => b.disabled = true);
+  if (ap){
+    h.status = 'Approved'; mar().v = Math.max(0, +(mar().v - h.vol / 1e6).toFixed(3)); st.hedgedMar += h.vol / 1e6;
+    st.audit.unshift([now(), `Trader approved ${h.id}; ticket written to PROPOSED_HEDGES and risk notified.`]);
+    renderAll();
+    agentSay(`<div class="tools">Draft ticket tool · PROPOSED_HEDGES</div>Ticket <b>${h.id}</b> drafted and sent to risk. The March book is now at <b>${pct(util())}</b> of limit, breach risk ${pct(risk())}.`);
+  } else {
+    h.status = 'Declined'; st.audit.unshift([now(), `Trader declined ${h.id}.`]); renderHedges();
+    agentSay('Declined. The proposal is kept in the audit log.');
+  }
+});
+
+agentSay(`<div class="tools">Alert · Task + Alert on BOOK_EXPOSURE</div>Net crack exposure on the March book is at <b>87%</b> of limit, up from 61% this morning. Breach risk within 3 days: <b>62%</b>.`);
+st.audit.push(['09:45', 'Alert sent to the March book desk: utilisation 87%.']);
+renderAll();
+}
+</script>
+</body>
+</html>
