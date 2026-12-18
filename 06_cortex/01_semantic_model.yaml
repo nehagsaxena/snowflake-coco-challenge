@@ -1,0 +1,293 @@
+# ================================================================================
+# CRACK MARGIN SENTINEL - SEMANTIC MODEL FOR CORTEX ANALYST
+# ================================================================================
+# This semantic model enables natural language queries over the trading data.
+# Users can ask questions like:
+#   - "What is the current exposure for the March book?"
+#   - "Show me deals that increased exposure today"
+#   - "What is the hedge ratio for each book?"
+# ================================================================================
+
+name: crack_margin_sentinel
+description: >
+  Semantic model for oil trading margin analysis. Covers physical deals, hedges,
+  exposure by book, mark-to-market, and limit utilization. Designed for traders
+  and risk analysts to query crack spread exposure in natural language.
+
+# Tables in the model
+tables:
+
+  # Main exposure dashboard table
+  - name: BOOK_EXPOSURE
+    description: >
+      Current net crack exposure by trading book, including limit utilization,
+      hedge ratio, and MTM. This is the primary table for risk monitoring.
+    base_table:
+      database: CRACK_MARGIN_SENTINEL
+      schema: ANALYTICS
+      table: BOOK_EXPOSURE
+    dimensions:
+      - name: BOOK_ID
+        description: Trading book identifier (Jan, Feb, Mar, Apr, May, Jun)
+        expr: BOOK_ID
+        synonyms: [book, trading book, delivery month]
+      - name: STATUS
+        description: Limit status (OK, WARNING, BREACH)
+        expr: STATUS
+        synonyms: [limit status, breach status, warning status]
+    time_dimensions: []
+    measures:
+      - name: NET_EXPOSURE_BBL
+        description: Net crack exposure in barrels (physical + hedge offset)
+        expr: NET_EXPOSURE_BBL
+        synonyms: [exposure, net exposure, crack exposure]
+      - name: NET_EXPOSURE_M_BBL
+        description: Net exposure in millions of barrels
+        expr: NET_EXPOSURE_BBL / 1000000
+        synonyms: [exposure millions, exposure M bbl]
+      - name: PHYSICAL_EXPOSURE_BBL
+        description: Exposure from physical deals only
+        expr: PHYSICAL_EXPOSURE_BBL
+        synonyms: [physical exposure]
+      - name: HEDGE_EXPOSURE_BBL
+        description: Exposure offset from hedge trades
+        expr: HEDGE_EXPOSURE_BBL
+        synonyms: [hedge offset, paper exposure]
+      - name: LIMIT_UTILIZATION_PCT
+        description: Percentage of exposure limit used
+        expr: LIMIT_UTILIZATION_PCT
+        synonyms: [utilization, limit usage, limit percent]
+      - name: HEDGE_RATIO_PCT
+        description: Percentage of physical exposure that is hedged
+        expr: HEDGE_RATIO_PCT
+        synonyms: [hedge ratio, hedged percent]
+      - name: MTM_USD
+        description: Mark-to-market profit/loss in USD
+        expr: MTM_USD
+        synonyms: [mtm, mark to market, pnl, profit loss]
+      - name: MTM_M_USD
+        description: MTM in millions of USD
+        expr: MTM_USD / 1000000
+        synonyms: [mtm millions]
+      - name: CRACK_SPREAD_321
+        description: Current 3-2-1 crack spread in $/bbl
+        expr: CRACK_SPREAD_321
+        synonyms: [crack spread, crack, margin]
+      - name: EXPOSURE_LIMIT_BBL
+        description: Maximum allowed exposure in barrels
+        expr: EXPOSURE_LIMIT_BBL
+        synonyms: [limit, exposure limit]
+
+  # Physical deals
+  - name: PHYSICAL_DEALS
+    description: >
+      Physical crude and product deals from the ETRM system.
+      Each record is a cargo or term deal with volume, grade, and pricing.
+    base_table:
+      database: CRACK_MARGIN_SENTINEL
+      schema: RAW
+      table: PHYSICAL_DEALS
+    dimensions:
+      - name: DEAL_ID
+        description: Unique deal identifier
+        expr: DEAL_ID
+        synonyms: [deal number, deal id]
+      - name: BOOK_ID
+        description: Trading book
+        expr: BOOK_ID
+      - name: GRADE
+        description: Oil grade (Arab Light, Murban, Gasoil 10ppm, etc.)
+        expr: GRADE
+        synonyms: [crude grade, product, oil grade]
+      - name: BUY_SELL
+        description: Trade direction (BUY or SELL)
+        expr: BUY_SELL
+        synonyms: [direction, side]
+      - name: COMMODITY_TYPE
+        description: CRUDE or PRODUCT
+        expr: COMMODITY_TYPE
+        synonyms: [type, commodity]
+      - name: COUNTERPARTY
+        description: Trading counterparty name
+        expr: COUNTERPARTY
+        synonyms: [cpty, trading partner]
+      - name: PRICE_BASIS
+        description: Pricing reference (OSP, Dubai, Platts gasoil, etc.)
+        expr: PRICE_BASIS
+        synonyms: [pricing, benchmark]
+      - name: SOURCE
+        description: Data source (ETRM, Recap, etc.)
+        expr: SOURCE
+    time_dimensions:
+      - name: TRADE_TS
+        description: Timestamp when deal was booked
+        expr: TRADE_TS
+        synonyms: [trade date, booked date, trade time]
+      - name: DELIVERY_MONTH
+        description: Delivery period
+        expr: DELIVERY_MONTH
+        synonyms: [delivery date, delivery]
+    measures:
+      - name: VOLUME_BBL
+        description: Deal volume in barrels
+        expr: VOLUME_BBL
+        synonyms: [volume, barrels, size]
+      - name: VOLUME_KB
+        description: Volume in thousands of barrels
+        expr: VOLUME_BBL / 1000
+        synonyms: [volume kb]
+      - name: PREMIUM
+        description: Price premium/discount vs benchmark in $/bbl
+        expr: PREMIUM
+        synonyms: [differential, diff]
+      - name: DEAL_COUNT
+        description: Number of deals
+        expr: "1"
+        synonyms: [count, number of deals]
+
+  # Hedge trades
+  - name: HEDGE_TRADES
+    description: >
+      Paper hedges (futures and swaps) that offset physical exposure.
+    base_table:
+      database: CRACK_MARGIN_SENTINEL
+      schema: RAW
+      table: HEDGE_TRADES
+    dimensions:
+      - name: TRADE_ID
+        description: Hedge trade identifier
+        expr: TRADE_ID
+      - name: BOOK_ID
+        description: Trading book
+        expr: BOOK_ID
+      - name: INSTRUMENT_TYPE
+        description: FUTURE or SWAP
+        expr: INSTRUMENT_TYPE
+        synonyms: [instrument, type]
+      - name: BENCHMARK
+        description: Hedge benchmark (DUBAI, BRENT, GASOIL, GASOLINE)
+        expr: BENCHMARK
+        synonyms: [index, reference]
+      - name: BUY_SELL
+        description: Trade direction
+        expr: BUY_SELL
+      - name: BROKER
+        description: Executing broker
+        expr: BROKER
+      - name: EXCHANGE
+        description: Exchange (ICE, CME, etc.)
+        expr: EXCHANGE
+    time_dimensions:
+      - name: TRADE_TS
+        description: Trade execution time
+        expr: TRADE_TS
+      - name: TENOR_MONTH
+        description: Contract month
+        expr: TENOR_MONTH
+    measures:
+      - name: VOLUME_BBL
+        description: Hedge volume in barrels
+        expr: VOLUME_BBL
+      - name: TRADE_PRICE
+        description: Execution price
+        expr: TRADE_PRICE
+
+  # Price curves
+  - name: PRICE_CURVES
+    description: >
+      Market prices by benchmark and tenor month.
+    base_table:
+      database: CRACK_MARGIN_SENTINEL
+      schema: RAW
+      table: PRICE_CURVES
+    dimensions:
+      - name: BENCHMARK
+        description: Price benchmark (BRENT, DUBAI, GASOLINE, GASOIL)
+        expr: BENCHMARK
+        synonyms: [index, commodity]
+    time_dimensions:
+      - name: CURVE_TS
+        description: Price timestamp
+        expr: CURVE_TS
+        synonyms: [date, time]
+      - name: TENOR_MONTH
+        description: Forward month
+        expr: TENOR_MONTH
+    measures:
+      - name: PRICE
+        description: Price in $/bbl
+        expr: PRICE
+        synonyms: [value, level]
+      - name: PRICE_CHANGE
+        description: Daily price change
+        expr: PRICE_CHANGE
+        synonyms: [change, move, movement]
+
+  # Limits
+  - name: LIMITS
+    description: >
+      Risk limits by book and type.
+    base_table:
+      database: CRACK_MARGIN_SENTINEL
+      schema: RAW
+      table: LIMITS
+    dimensions:
+      - name: BOOK_ID
+        description: Book or entity the limit applies to
+        expr: BOOK_ID
+      - name: LIMIT_TYPE
+        description: Type of limit (EXPOSURE, MTM_LOSS, VAR, CREDIT_EXPOSURE)
+        expr: LIMIT_TYPE
+      - name: OWNER
+        description: Limit owner/approver
+        expr: OWNER
+    measures:
+      - name: THRESHOLD_VALUE
+        description: Limit threshold
+        expr: THRESHOLD_VALUE
+      - name: EARLY_WARNING_PCT
+        description: Early warning percentage
+        expr: EARLY_WARNING_PCT
+
+# Verified queries - examples the model has been tested on
+verified_queries:
+  - name: current_exposure_by_book
+    question: What is the current exposure for each book?
+    sql: >
+      SELECT BOOK_ID, NET_EXPOSURE_BBL / 1000000 AS EXPOSURE_M_BBL,
+             LIMIT_UTILIZATION_PCT, STATUS
+      FROM ANALYTICS.BOOK_EXPOSURE
+      ORDER BY LIMIT_UTILIZATION_PCT DESC
+
+  - name: march_book_drivers
+    question: Why did the March book exposure increase?
+    sql: >
+      SELECT DEAL_ID, GRADE, BUY_SELL, VOLUME_BBL / 1000000 AS VOLUME_M,
+             TRADE_TS, SOURCE
+      FROM RAW.PHYSICAL_DEALS
+      WHERE BOOK_ID = 'Mar'
+        AND TRADE_TS >= CURRENT_DATE()
+      ORDER BY TRADE_TS DESC
+
+  - name: hedge_ratio_by_book
+    question: What is the hedge ratio for each book?
+    sql: >
+      SELECT BOOK_ID, HEDGE_RATIO_PCT, PHYSICAL_EXPOSURE_BBL, HEDGE_EXPOSURE_BBL
+      FROM ANALYTICS.BOOK_EXPOSURE
+      ORDER BY BOOK_ID
+
+  - name: crack_spread_today
+    question: What is today's crack spread?
+    sql: >
+      SELECT CRACK_SPREAD_321 AS CRACK_SPREAD, REFRESHED_AT
+      FROM ANALYTICS.BOOK_EXPOSURE
+      LIMIT 1
+
+  - name: deals_today
+    question: Show me the deals booked today
+    sql: >
+      SELECT DEAL_ID, BOOK_ID, GRADE, BUY_SELL, VOLUME_BBL,
+             COUNTERPARTY, TRADE_TS
+      FROM RAW.PHYSICAL_DEALS
+      WHERE DATE(TRADE_TS) = CURRENT_DATE()
+      ORDER BY TRADE_TS DESC

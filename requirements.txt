@@ -1,0 +1,22 @@
+# Crack Margin Sentinel - Python Dependencies
+# =============================================
+
+# Data Generation
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Snowflake Integration
+snowflake-snowpark-python>=1.10.0
+snowflake-connector-python>=3.5.0
+snowflake-ml-python>=1.4.0
+
+# ML Models
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+
+# Streamlit (for local development)
+streamlit>=1.30.0
+
+# Utilities
+python-dateutil>=2.8.0
+pytz>=2024.1

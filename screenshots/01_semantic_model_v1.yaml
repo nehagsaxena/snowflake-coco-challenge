@@ -1,0 +1,514 @@
+name: crack_margin_sentinel
+description: 'Semantic model for oil trading margin analysis. Covers physical deals, hedges, exposure by book, mark-to-market, and limit utilization. Designed for traders and risk analysts to query crack
+  spread exposure in natural language.
+
+  '
+tables:
+- name: BOOK_EXPOSURE
+  description: 'Current net crack exposure by trading book, including limit utilization, hedge ratio, and MTM. This is the primary table for risk monitoring.
+
+    '
+  base_table:
+    database: CRACK_MARGIN_SENTINEL
+    schema: ANALYTICS
+    table: BOOK_EXPOSURE
+  dimensions:
+  - name: BOOK_ID
+    description: Trading book identifier (Jan, Feb, Mar, Apr, May, Jun)
+    expr: BOOK_ID
+    synonyms:
+    - book
+    - trading book
+    - delivery month
+  - name: STATUS
+    description: Limit status (OK, WARNING, BREACH)
+    expr: STATUS
+    synonyms:
+    - limit status
+    - breach status
+    - warning status
+  - name: REFRESHED_AT
+    expr: REFRESHED_AT
+    description: When exposure was last refreshed
+    data_type: TIMESTAMP_LTZ
+  measures:
+  - name: NET_EXPOSURE_BBL
+    description: Net crack exposure in barrels (physical + hedge offset)
+    expr: NET_EXPOSURE_BBL
+    synonyms:
+    - exposure
+    - net exposure
+    - crack exposure
+    default_aggregation: sum
+  - name: NET_EXPOSURE_M_BBL
+    description: Net exposure in millions of barrels
+    expr: NET_EXPOSURE_BBL / 1000000
+    synonyms:
+    - exposure millions
+    - exposure M bbl
+    default_aggregation: sum
+  - name: PHYSICAL_EXPOSURE_BBL
+    description: Exposure from physical deals only
+    expr: PHYSICAL_EXPOSURE_BBL
+    synonyms:
+    - physical exposure
+    default_aggregation: sum
+  - name: HEDGE_EXPOSURE_BBL
+    description: Exposure offset from hedge trades
+    expr: HEDGE_EXPOSURE_BBL
+    synonyms:
+    - hedge offset
+    - paper exposure
+    default_aggregation: sum
+  - name: LIMIT_UTILIZATION_PCT
+    description: Percentage of exposure limit used
+    expr: LIMIT_UTILIZATION_PCT
+    synonyms:
+    - utilization
+    - limit usage
+    - limit percent
+    default_aggregation: max
+  - name: HEDGE_RATIO_PCT
+    description: Percentage of physical exposure that is hedged
+    expr: HEDGE_RATIO_PCT
+    synonyms:
+    - hedge ratio
+    - hedged percent
+    default_aggregation: avg
+  - name: MTM_USD
+    description: Mark-to-market profit/loss in USD
+    expr: MTM_USD
+    synonyms:
+    - mtm
+    - mark to market
+    - pnl
+    - profit loss
+    default_aggregation: sum
+  - name: MTM_M_USD
+    description: MTM in millions of USD
+    expr: MTM_USD / 1000000
+    synonyms:
+    - mtm millions
+    default_aggregation: sum
+  - name: CRACK_SPREAD_321
+    description: Current 3-2-1 crack spread in $/bbl
+    expr: CRACK_SPREAD_321
+    synonyms:
+    - crack spread
+    - crack
+    - margin
+    default_aggregation: avg
+  - name: EXPOSURE_LIMIT_BBL
+    description: Maximum allowed exposure in barrels
+    expr: EXPOSURE_LIMIT_BBL
+    synonyms:
+    - limit
+    - exposure limit
+    default_aggregation: sum
+  primary_key:
+    columns:
+    - BOOK_ID
+- name: PHYSICAL_DEALS
+  description: 'Physical crude and product deals from the ETRM system. Each record is a cargo or term deal with volume, grade, and pricing.
+
+    '
+  base_table:
+    database: CRACK_MARGIN_SENTINEL
+    schema: RAW
+    table: PHYSICAL_DEALS
+  dimensions:
+  - name: DEAL_ID
+    description: Unique deal identifier
+    expr: DEAL_ID
+    synonyms:
+    - deal number
+    - deal id
+  - name: BOOK_ID
+    description: Trading book
+    expr: BOOK_ID
+  - name: GRADE
+    description: Oil grade (Arab Light, Murban, Gasoil 10ppm, etc.)
+    expr: GRADE
+    synonyms:
+    - crude grade
+    - product
+    - oil grade
+  - name: BUY_SELL
+    description: Trade direction (BUY or SELL)
+    expr: BUY_SELL
+    synonyms:
+    - direction
+    - side
+  - name: COMMODITY_TYPE
+    description: CRUDE or PRODUCT
+    expr: COMMODITY_TYPE
+    synonyms:
+    - type
+    - commodity
+  - name: COUNTERPARTY
+    description: Trading counterparty name
+    expr: COUNTERPARTY
+    synonyms:
+    - cpty
+    - trading partner
+  - name: PRICE_BASIS
+    description: Pricing reference (OSP, Dubai, Platts gasoil, etc.)
+    expr: PRICE_BASIS
+    synonyms:
+    - pricing
+    - benchmark
+  - name: SOURCE
+    description: Data source (ETRM, Recap, etc.)
+    expr: SOURCE
+  time_dimensions:
+  - name: TRADE_TS
+    description: Timestamp when deal was booked
+    expr: TRADE_TS
+    synonyms:
+    - trade date
+    - booked date
+    - trade time
+  - name: DELIVERY_MONTH
+    description: Delivery period
+    expr: DELIVERY_MONTH
+    synonyms:
+    - delivery date
+    - delivery
+  measures:
+  - name: VOLUME_BBL
+    description: Deal volume in barrels
+    expr: VOLUME_BBL
+    synonyms:
+    - volume
+    - barrels
+    - size
+    default_aggregation: sum
+  - name: VOLUME_KB
+    description: Volume in thousands of barrels
+    expr: VOLUME_BBL / 1000
+    synonyms:
+    - volume kb
+    default_aggregation: sum
+  - name: PREMIUM
+    description: Price premium/discount vs benchmark in $/bbl
+    expr: PREMIUM
+    synonyms:
+    - differential
+    - diff
+    default_aggregation: avg
+  - name: DEAL_COUNT
+    description: Number of deals
+    expr: DEAL_ID
+    synonyms:
+    - count
+    - number of deals
+    default_aggregation: count_distinct
+  primary_key:
+    columns:
+    - DEAL_ID
+- name: HEDGE_TRADES
+  description: 'Paper hedges (futures and swaps) that offset physical exposure.
+
+    '
+  base_table:
+    database: CRACK_MARGIN_SENTINEL
+    schema: RAW
+    table: HEDGE_TRADES
+  dimensions:
+  - name: TRADE_ID
+    description: Hedge trade identifier
+    expr: TRADE_ID
+  - name: BOOK_ID
+    description: Trading book
+    expr: BOOK_ID
+  - name: INSTRUMENT_TYPE
+    description: FUTURE or SWAP
+    expr: INSTRUMENT_TYPE
+    synonyms:
+    - instrument
+    - type
+  - name: BENCHMARK
+    description: Hedge benchmark (DUBAI, BRENT, GASOIL, GASOLINE)
+    expr: BENCHMARK
+    synonyms:
+    - index
+    - reference
+  - name: BUY_SELL
+    description: Trade direction
+    expr: BUY_SELL
+  - name: BROKER
+    description: Executing broker
+    expr: BROKER
+  - name: EXCHANGE
+    description: Exchange (ICE, CME, etc.)
+    expr: EXCHANGE
+  time_dimensions:
+  - name: TRADE_TS
+    description: Trade execution time
+    expr: TRADE_TS
+  - name: TENOR_MONTH
+    description: Contract month
+    expr: TENOR_MONTH
+  measures:
+  - name: VOLUME_BBL
+    description: Hedge volume in barrels
+    expr: VOLUME_BBL
+    default_aggregation: sum
+  - name: TRADE_PRICE
+    description: Execution price
+    expr: TRADE_PRICE
+    default_aggregation: avg
+  primary_key:
+    columns:
+    - TRADE_ID
+- name: PRICE_CURVES
+  description: 'Market prices by benchmark and tenor month.
+
+    '
+  base_table:
+    database: CRACK_MARGIN_SENTINEL
+    schema: RAW
+    table: PRICE_CURVES
+  dimensions:
+  - name: BENCHMARK
+    description: Price benchmark (BRENT, DUBAI, GASOLINE, GASOIL)
+    expr: BENCHMARK
+    synonyms:
+    - index
+    - commodity
+  time_dimensions:
+  - name: CURVE_TS
+    description: Price timestamp
+    expr: CURVE_TS
+    synonyms:
+    - date
+    - time
+  - name: TENOR_MONTH
+    description: Forward month
+    expr: TENOR_MONTH
+  measures:
+  - name: PRICE
+    description: Price in $/bbl
+    expr: PRICE
+    synonyms:
+    - value
+    - level
+    default_aggregation: avg
+  - name: PRICE_CHANGE
+    description: Daily price change
+    expr: PRICE_CHANGE
+    synonyms:
+    - change
+    - move
+    - movement
+    default_aggregation: avg
+- name: LIMITS
+  description: 'Risk limits by book and type.
+
+    '
+  base_table:
+    database: CRACK_MARGIN_SENTINEL
+    schema: RAW
+    table: LIMITS
+  dimensions:
+  - name: BOOK_ID
+    description: Book or entity the limit applies to
+    expr: BOOK_ID
+  - name: LIMIT_TYPE
+    description: Type of limit (EXPOSURE, MTM_LOSS, VAR, CREDIT_EXPOSURE)
+    expr: LIMIT_TYPE
+  - name: OWNER
+    description: Limit owner/approver
+    expr: OWNER
+  - name: LIMIT_ID
+    expr: LIMIT_ID
+    description: Limit identifier
+  - name: THRESHOLD_UNIT
+    expr: THRESHOLD_UNIT
+    description: Unit of threshold (BBL, USD)
+  - name: ACTIVE
+    expr: ACTIVE
+    description: Whether the limit is active
+    data_type: BOOLEAN
+  measures:
+  - name: THRESHOLD_VALUE
+    description: Limit threshold
+    expr: THRESHOLD_VALUE
+    default_aggregation: max
+  - name: EARLY_WARNING_PCT
+    description: Early warning percentage
+    expr: EARLY_WARNING_PCT
+    default_aggregation: max
+  primary_key:
+    columns:
+    - LIMIT_ID
+- name: EXTRACTED_DEALS
+  description: Deals parsed from trade recap emails, staged awaiting trader confirmation (STATUS e.g. PENDING/CONFIRMED).
+  base_table:
+    database: CRACK_MARGIN_SENTINEL
+    schema: CURATED
+    table: EXTRACTED_DEALS
+  primary_key:
+    columns:
+    - EXTRACTED_ID
+  dimensions:
+  - name: EXTRACTED_ID
+    expr: EXTRACTED_ID
+    description: Staged deal id
+  - name: RECAP_ID
+    expr: RECAP_ID
+    description: Source recap email id
+  - name: BOOK_ID
+    expr: BOOK_ID
+    description: Trading book
+  - name: GRADE
+    expr: GRADE
+    description: Oil grade
+  - name: BUY_SELL
+    expr: BUY_SELL
+    description: Direction
+  - name: COUNTERPARTY
+    expr: COUNTERPARTY
+    description: Counterparty
+  - name: STATUS
+    expr: STATUS
+    description: Staging status (pending, confirmed, etc.)
+  - name: CONFIRMED_BY
+    expr: CONFIRMED_BY
+    description: Who confirmed the deal
+  - name: PRICE_BASIS
+    expr: PRICE_BASIS
+    description: Pricing reference
+  time_dimensions:
+  - name: EXTRACTED_TS
+    expr: EXTRACTED_TS
+    description: When the deal was extracted
+  - name: CONFIRMED_TS
+    expr: CONFIRMED_TS
+    description: When the deal was confirmed
+  - name: DELIVERY_MONTH
+    expr: DELIVERY_MONTH
+    description: Delivery period
+  measures:
+  - name: STAGED_VOLUME_BBL
+    expr: VOLUME_BBL
+    default_aggregation: sum
+    description: Staged deal volume in barrels
+  - name: CONFIDENCE_SCORE
+    expr: CONFIDENCE_SCORE
+    default_aggregation: avg
+    description: Extraction confidence score
+  - name: STAGED_DEAL_COUNT
+    expr: EXTRACTED_ID
+    default_aggregation: count_distinct
+    description: Number of staged deals
+    synonyms:
+    - pending deals count
+- name: PROPOSED_HEDGES
+  description: Agent-generated hedge recommendations and trader decisions (STATUS e.g. PROPOSED/APPROVED/REJECTED).
+  base_table:
+    database: CRACK_MARGIN_SENTINEL
+    schema: CURATED
+    table: PROPOSED_HEDGES
+  primary_key:
+    columns:
+    - HEDGE_ID
+  dimensions:
+  - name: HEDGE_ID
+    expr: HEDGE_ID
+    description: Proposal id
+  - name: BOOK_ID
+    expr: BOOK_ID
+    description: Trading book
+  - name: PROPOSAL_TYPE
+    expr: PROPOSAL_TYPE
+    description: Type of proposal
+  - name: STATUS
+    expr: STATUS
+    description: Proposal status
+  - name: DECIDED_BY
+    expr: DECIDED_BY
+    description: Trader who approved/rejected
+  - name: RATIONALE
+    expr: RATIONALE
+    description: Agent rationale
+  - name: POLICY_REFERENCE
+    expr: POLICY_REFERENCE
+    description: Policy clause cited
+  time_dimensions:
+  - name: PROPOSED_TS
+    expr: PROPOSED_TS
+    description: When proposed
+  - name: DECIDED_TS
+    expr: DECIDED_TS
+    description: When decided
+  measures:
+  - name: PROPOSED_VOLUME_BBL
+    expr: TOTAL_VOLUME_BBL
+    default_aggregation: sum
+    description: Proposed hedge volume in barrels
+  - name: TARGET_UTILIZATION_PCT
+    expr: TARGET_UTILIZATION_PCT
+    default_aggregation: avg
+    description: Target limit utilization after hedge
+  - name: ESTIMATED_COST_USD
+    expr: ESTIMATED_COST_USD
+    default_aggregation: sum
+    description: Estimated hedge cost in USD
+  - name: PROPOSAL_COUNT
+    expr: HEDGE_ID
+    default_aggregation: count_distinct
+    description: Number of hedge proposals
+verified_queries:
+- name: current_exposure_by_book
+  question: What is the current exposure for each book?
+  sql: "SELECT BOOK_ID, NET_EXPOSURE_BBL / 1000000 AS EXPOSURE_M_BBL,\n       LIMIT_UTILIZATION_PCT, STATUS\nFROM __book_exposure ORDER BY LIMIT_UTILIZATION_PCT DESC\n"
+- name: march_book_drivers
+  question: Why did the March book exposure increase?
+  sql: "SELECT DEAL_ID, GRADE, BUY_SELL, VOLUME_BBL / 1000000 AS VOLUME_M,\n       TRADE_TS, SOURCE\nFROM __physical_deals WHERE BOOK_ID = 'Mar'\n  AND TRADE_TS >= CURRENT_DATE()\nORDER BY TRADE_TS DESC\n"
+- name: hedge_ratio_by_book
+  question: What is the hedge ratio for each book?
+  sql: 'SELECT BOOK_ID, HEDGE_RATIO_PCT, PHYSICAL_EXPOSURE_BBL, HEDGE_EXPOSURE_BBL FROM __book_exposure ORDER BY BOOK_ID
+
+    '
+- name: crack_spread_today
+  question: What is today's crack spread?
+  sql: 'SELECT CRACK_SPREAD_321 AS CRACK_SPREAD, REFRESHED_AT FROM __book_exposure LIMIT 1
+
+    '
+- name: deals_today
+  question: Show me the deals booked today
+  sql: "SELECT DEAL_ID, BOOK_ID, GRADE, BUY_SELL, VOLUME_BBL,\n       COUNTERPARTY, TRADE_TS\nFROM __physical_deals WHERE DATE(TRADE_TS) = CURRENT_DATE() ORDER BY TRADE_TS DESC\n"
+relationships:
+- name: physical_deals_to_book
+  left_table: PHYSICAL_DEALS
+  right_table: BOOK_EXPOSURE
+  relationship_columns:
+  - left_column: BOOK_ID
+    right_column: BOOK_ID
+  join_type: left_outer
+  relationship_type: many_to_one
+- name: hedge_trades_to_book
+  left_table: HEDGE_TRADES
+  right_table: BOOK_EXPOSURE
+  relationship_columns:
+  - left_column: BOOK_ID
+    right_column: BOOK_ID
+  join_type: left_outer
+  relationship_type: many_to_one
+- name: extracted_deals_to_book
+  left_table: EXTRACTED_DEALS
+  right_table: BOOK_EXPOSURE
+  relationship_columns:
+  - left_column: BOOK_ID
+    right_column: BOOK_ID
+  join_type: left_outer
+  relationship_type: many_to_one
+- name: proposed_hedges_to_book
+  left_table: PROPOSED_HEDGES
+  right_table: BOOK_EXPOSURE
+  relationship_columns:
+  - left_column: BOOK_ID
+    right_column: BOOK_ID
+  join_type: left_outer
+  relationship_type: many_to_one

@@ -1,0 +1,305 @@
+DEAL_ID,BOOK_ID,COMMODITY_TYPE,GRADE,BUY_SELL,VOLUME_BBL,DELIVERY_MONTH,INCOTERM,LOAD_PORT,DISCHARGE_PORT,LAYCAN_START,LAYCAN_END,PRICE_BASIS,PREMIUM,PRICING_PERIOD,TOLERANCE_PCT,COUNTERPARTY,TRADE_TS,SOURCE
+PH-2406,Feb,CRUDE,Oman,BUY,781000,2027-02-01,CFR,Jebel Ali,,2026-10-07,2026-10-12,Dubai,-0.62,BL month avg,10.0,Kuwait Petroleum,2026-09-16 08:11:00,BROKER
+PH-2319,Mar,CRUDE,Oman,SELL,664000,2027-03-01,DES,Mina Al Ahmadi,Singapore,2026-10-07,2026-10-10,Dubai,1.49,pricing month avg,5.0,Vitol,2026-09-16 10:20:00,ETRM
+PH-2338,Jan,PRODUCT,Gasoline 92,SELL,204000,2027-01-01,CFR,Fujairah,Singapore,2026-09-27,2026-10-01,MOPS gasoil,1.0,10 days around BL,5.0,Vitol,2026-09-17 14:43:00,BROKER
+PH-2259,Jan,PRODUCT,Gasoil 500ppm,SELL,389000,2027-01-01,CFR,Ruwais,Chennai,2026-10-21,2026-10-26,MOPS gasoil,-0.01,10 days around BL,5.0,Shell Trading,2026-09-18 12:14:00,ETRM
+PH-2446,May,CRUDE,Basrah Medium,BUY,281000,2027-05-01,FOB,Ruwais,,2026-10-09,2026-10-12,Platts Dubai,0.97,5 days around BL,10.0,Total Energies,2026-09-18 17:58:00,ETRM
+PH-2481,Jan,CRUDE,Oman,SELL,323000,2027-01-01,CIF,Ruwais,Yokohama,2026-10-17,2026-10-20,Murban IFAD,-0.3,pricing month avg,5.0,Trafigura,2026-09-20 11:12:00,ETRM
+PH-2332,Mar,CRUDE,Upper Zakum,BUY,224000,2027-03-01,DES,Jebel Ali,,2026-11-03,2026-11-08,Murban IFAD,1.86,pricing month avg,5.0,ADNOC Trading,2026-09-20 12:45:00,ETRM
+PH-2315,Jan,PRODUCT,Gasoline 92,SELL,246000,2027-01-01,DES,Jebel Ali,Ningbo,2026-10-03,2026-10-06,MOPS gasoil,0.33,BL month avg,2.0,Aramco Trading,2026-09-21 13:25:00,ETRM
+PH-2461,Mar,CRUDE,Upper Zakum,SELL,256000,2027-03-01,DES,Fujairah,Singapore,2026-10-25,2026-10-29,Platts Dubai,-0.06,pricing month avg,10.0,Shell Trading,2026-09-22 13:08:00,ETRM
+PH-2252,Feb,CRUDE,Arab Light,BUY,706000,2027-02-01,DES,Fujairah,,2026-10-03,2026-10-05,Dated Brent,1.6,pricing month avg,1.0,Shell Trading,2026-09-22 14:20:00,ETRM
+PH-2474,May,PRODUCT,Gasoil 500ppm,BUY,332000,2027-05-01,CFR,Mina Al Ahmadi,,2026-11-03,2026-11-06,Singapore gasoline,0.66,5 days around BL,5.0,Kuwait Petroleum,2026-09-24 13:49:00,MANUAL
+PH-2416,May,PRODUCT,Gasoil 10ppm,BUY,248000,2027-05-01,CFR,Mina Al Ahmadi,,2026-10-29,2026-11-02,Platts gasoil,0.37,BL month avg,10.0,Gulf Petro Trading,2026-09-24 14:09:00,ETRM
+PH-2326,Mar,PRODUCT,Jet A1,SELL,235000,2027-03-01,DES,Mina Al Ahmadi,Mumbai,2026-10-23,2026-10-25,Platts gasoline,1.29,5 days around BL,1.0,Vitol,2026-09-25 09:25:00,ETRM
+PH-2284,Jan,PRODUCT,Gasoil 500ppm,SELL,85000,2027-01-01,CIF,Jebel Ali,Yokohama,2026-10-18,2026-10-21,Platts gasoline,1.37,BL month avg,5.0,Vitol,2026-09-25 10:34:00,ETRM
+PH-2318,Feb,PRODUCT,Gasoline 92,BUY,289000,2027-02-01,FOB,Jebel Ali,,2026-10-13,2026-10-15,MOPS gasoil,0.19,10 days around BL,10.0,Total Energies,2026-09-25 17:04:00,ETRM
+PH-2492,Apr,CRUDE,Upper Zakum,BUY,593000,2027-04-01,DES,Jebel Ali,,2026-10-22,2026-10-24,Murban IFAD,0.1,5 days around BL,2.0,Shell Trading,2026-09-28 08:00:00,BROKER
+PH-2343,Apr,CRUDE,Dubai,BUY,799000,2027-04-01,FOB,Fujairah,,2026-10-16,2026-10-20,OSP,1.98,10 days around BL,2.0,Trafigura,2026-09-28 08:48:00,ETRM
+PH-2373,May,PRODUCT,Gasoil 500ppm,SELL,375000,2027-05-01,DES,Jebel Ali,Yokohama,2026-10-20,2026-10-23,Singapore gasoline,-0.44,10 days around BL,1.0,BP Trading,2026-09-29 08:31:00,ETRM
+PH-2371,Jun,PRODUCT,Gasoil 10ppm,SELL,459000,2027-06-01,CFR,Fujairah,Mumbai,2026-10-20,2026-10-24,Platts gasoil,-0.66,10 days around BL,5.0,Kuwait Petroleum,2026-09-29 14:39:00,MANUAL
+PH-2333,Mar,CRUDE,Basrah Medium,BUY,306000,2027-03-01,CIF,Ras Tanura,,2026-10-26,2026-10-30,Dubai,0.85,pricing month avg,2.0,ADNOC Trading,2026-09-29 16:14:00,ETRM
+PH-2350,Apr,CRUDE,Upper Zakum,BUY,577000,2027-04-01,CFR,Jebel Ali,,2026-11-01,2026-11-05,Dated Brent,0.54,10 days around BL,10.0,Gulf Petro Trading,2026-09-30 15:48:00,ETRM
+PH-2294,Jan,PRODUCT,Gasoil 500ppm,BUY,244000,2027-01-01,FOB,Ruwais,,2026-10-24,2026-10-28,Platts gasoline,1.59,BL month avg,10.0,ADNOC Trading,2026-09-30 15:58:00,ETRM
+PH-2340,Jun,CRUDE,Arab Medium,BUY,557000,2027-06-01,FOB,Ras Tanura,,2026-11-03,2026-11-05,Platts Dubai,1.49,pricing month avg,2.0,Vitol,2026-10-01 13:54:00,BROKER
+PH-2383,Feb,CRUDE,Arab Heavy,BUY,170000,2027-02-01,DES,Jebel Ali,,2026-10-11,2026-10-14,Dubai,1.17,pricing month avg,10.0,Kuwait Petroleum,2026-10-01 15:55:00,ETRM
+PH-2356,Jan,CRUDE,Oman,SELL,197000,2027-01-01,CIF,Mina Al Ahmadi,Mumbai,2026-10-13,2026-10-16,Platts Dubai,-0.19,BL month avg,5.0,Aramco Trading,2026-10-01 17:42:00,ETRM
+PH-2404,Apr,PRODUCT,Jet A1,SELL,60000,2027-04-01,CFR,Mina Al Ahmadi,Yokohama,2026-11-11,2026-11-13,Platts gasoline,1.42,5 days around BL,2.0,BP Trading,2026-10-02 08:01:00,ETRM
+PH-2286,May,CRUDE,Murban,BUY,144000,2027-05-01,FOB,Ras Tanura,,2026-11-01,2026-11-06,Platts Dubai,2.0,10 days around BL,10.0,Petronas Trading,2026-10-03 09:31:00,MANUAL
+PH-2316,Jun,PRODUCT,Gasoil 10ppm,BUY,305000,2027-06-01,CFR,Jebel Ali,,2026-11-07,2026-11-09,Platts gasoline,1.11,pricing month avg,5.0,Gunvor,2026-10-04 11:07:00,ETRM
+PH-2323,Jun,CRUDE,Dubai,SELL,479000,2027-06-01,CFR,Fujairah,Mumbai,2026-11-19,2026-11-21,Dubai,-0.63,10 days around BL,2.0,Vitol,2026-10-05 09:03:00,ETRM
+PH-2268,Jan,CRUDE,Oman,SELL,513000,2027-01-01,DES,Ras Tanura,Yokohama,2026-10-15,2026-10-20,OSP,0.56,10 days around BL,10.0,ADNOC Trading,2026-10-05 11:17:00,BROKER
+PH-2459,May,CRUDE,Oman,SELL,522000,2027-05-01,CIF,Fujairah,Chennai,2026-10-24,2026-10-27,Dubai,1.5,pricing month avg,1.0,Vitol,2026-10-05 17:54:00,ETRM
+PH-2390,May,PRODUCT,Gasoil 10ppm,SELL,166000,2027-05-01,FOB,Fujairah,Singapore,2026-10-16,2026-10-18,Platts gasoil,0.42,10 days around BL,2.0,Vitol,2026-10-06 08:35:00,MANUAL
+PH-2341,Apr,PRODUCT,Jet A1,SELL,96000,2027-04-01,DES,Fujairah,Chennai,2026-11-13,2026-11-15,Singapore gasoline,0.25,BL month avg,10.0,Petronas Trading,2026-10-06 12:46:00,ETRM
+PH-2477,Jun,CRUDE,Upper Zakum,SELL,134000,2027-06-01,CIF,Ras Tanura,Ningbo,2026-11-18,2026-11-21,Dubai,-0.28,BL month avg,2.0,Gulf Petro Trading,2026-10-06 12:49:00,MANUAL
+PH-2327,Mar,CRUDE,Arab Heavy,SELL,716000,2027-03-01,FOB,Ras Tanura,Yokohama,2026-11-10,2026-11-12,Dubai,1.14,10 days around BL,10.0,Vitol,2026-10-06 17:57:00,BROKER
+PH-2420,May,CRUDE,Arab Heavy,BUY,418000,2027-05-01,FOB,Fujairah,,2026-11-11,2026-11-14,OSP,-0.42,pricing month avg,1.0,Trafigura,2026-10-07 08:29:00,ETRM
+PH-2431,Feb,CRUDE,Arab Heavy,SELL,492000,2027-02-01,FOB,Ras Tanura,Ningbo,2026-11-06,2026-11-09,OSP,1.85,10 days around BL,5.0,Total Energies,2026-10-08 10:21:00,MANUAL
+PH-2354,Apr,PRODUCT,Gasoline 92,BUY,58000,2027-04-01,FOB,Ras Tanura,,2026-11-14,2026-11-17,MOPS gasoil,0.57,pricing month avg,2.0,Kuwait Petroleum,2026-10-08 16:16:00,ETRM
+PH-2407,Mar,CRUDE,Murban,BUY,206000,2027-03-01,FOB,Fujairah,,2026-10-28,2026-11-01,Platts Dubai,0.04,5 days around BL,2.0,Petronas Trading,2026-10-09 09:52:00,ETRM
+PH-2500,Jun,CRUDE,Arab Medium,SELL,261000,2027-06-01,FOB,Ras Tanura,Ningbo,2026-10-24,2026-10-28,Dubai,0.93,BL month avg,2.0,Gunvor,2026-10-09 11:20:00,BROKER
+PH-2336,Jan,CRUDE,Basrah Medium,SELL,636000,2027-01-01,CFR,Fujairah,Singapore,2026-10-28,2026-11-02,Platts Dubai,-0.01,10 days around BL,5.0,Vitol,2026-10-10 08:47:00,ETRM
+PH-2482,May,CRUDE,Arab Medium,BUY,792000,2027-05-01,DES,Jebel Ali,,2026-10-20,2026-10-22,OSP,0.86,10 days around BL,5.0,Gunvor,2026-10-10 10:48:00,BROKER
+PH-2297,Feb,PRODUCT,Gasoil 500ppm,SELL,140000,2027-02-01,CFR,Jebel Ali,Yokohama,2026-11-18,2026-11-23,Platts gasoil,0.32,10 days around BL,10.0,Petronas Trading,2026-10-10 12:50:00,ETRM
+PH-2385,May,CRUDE,Upper Zakum,BUY,345000,2027-05-01,CIF,Ruwais,,2026-11-13,2026-11-15,OSP,0.91,BL month avg,1.0,BP Trading,2026-10-10 13:08:00,MANUAL
+PH-2271,Mar,CRUDE,Upper Zakum,SELL,693000,2027-03-01,DES,Jebel Ali,Ningbo,2026-10-30,2026-11-04,Platts Dubai,0.66,10 days around BL,10.0,BP Trading,2026-10-11 11:44:00,ETRM
+PH-2256,Apr,CRUDE,Oman,SELL,530000,2027-04-01,CFR,Ruwais,Yokohama,2026-10-27,2026-11-01,OSP,0.31,5 days around BL,10.0,Gunvor,2026-10-11 14:52:00,BROKER
+PH-2362,Apr,PRODUCT,Gasoline 92,SELL,203000,2027-04-01,CFR,Fujairah,Mumbai,2026-10-27,2026-10-31,Singapore gasoline,0.78,pricing month avg,10.0,Gulf Petro Trading,2026-10-13 10:19:00,ETRM
+PH-2410,Feb,CRUDE,Arab Medium,BUY,708000,2027-02-01,CIF,Mina Al Ahmadi,,2026-10-24,2026-10-29,Murban IFAD,1.67,pricing month avg,1.0,Gulf Petro Trading,2026-10-13 13:13:00,ETRM
+PH-2331,Apr,CRUDE,Oman,SELL,724000,2027-04-01,CFR,Mina Al Ahmadi,Ningbo,2026-11-04,2026-11-07,Murban IFAD,-0.33,5 days around BL,5.0,Trafigura,2026-10-13 15:20:00,MANUAL
+PH-2305,Apr,CRUDE,Arab Heavy,BUY,153000,2027-04-01,FOB,Jebel Ali,,2026-11-15,2026-11-17,Murban IFAD,-0.75,pricing month avg,5.0,Gunvor,2026-10-13 16:09:00,MANUAL
+PH-2401,Feb,CRUDE,Arab Light,BUY,467000,2027-02-01,CFR,Mina Al Ahmadi,,2026-11-27,2026-12-02,Dated Brent,0.51,10 days around BL,5.0,Vitol,2026-10-14 08:20:00,BROKER
+PH-2448,May,CRUDE,Arab Medium,BUY,675000,2027-05-01,DES,Ras Tanura,,2026-11-19,2026-11-23,Murban IFAD,0.57,BL month avg,10.0,Vitol,2026-10-14 08:42:00,ETRM
+PH-2493,Feb,PRODUCT,Gasoil 10ppm,BUY,436000,2027-02-01,DES,Jebel Ali,,2026-11-12,2026-11-14,Singapore gasoline,0.79,BL month avg,5.0,Trafigura,2026-10-14 14:56:00,BROKER
+PH-2299,Apr,CRUDE,Murban,BUY,719000,2027-04-01,FOB,Ruwais,,2026-11-26,2026-11-29,Murban IFAD,-0.69,5 days around BL,1.0,Aramco Trading,2026-10-15 10:02:00,ETRM
+PH-2272,May,CRUDE,Dubai,BUY,425000,2027-05-01,CIF,Ruwais,,2026-11-18,2026-11-23,OSP,1.89,pricing month avg,5.0,Gulf Petro Trading,2026-10-15 15:06:00,BROKER
+PH-2402,Feb,PRODUCT,Gasoline 92,BUY,464000,2027-02-01,CIF,Fujairah,,2026-11-28,2026-12-02,Platts gasoil,-0.7,pricing month avg,5.0,Aramco Trading,2026-10-16 08:48:00,ETRM
+PH-2307,Jun,CRUDE,Arab Heavy,BUY,393000,2027-06-01,DES,Mina Al Ahmadi,,2026-11-03,2026-11-08,OSP,-0.98,BL month avg,1.0,Shell Trading,2026-10-16 11:53:00,ETRM
+PH-2281,May,CRUDE,Murban,BUY,750000,2027-05-01,FOB,Fujairah,,2026-11-16,2026-11-21,OSP,-0.86,BL month avg,5.0,Gunvor,2026-10-18 09:06:00,ETRM
+PH-2399,Jan,CRUDE,Oman,BUY,143000,2027-01-01,DES,Ruwais,,2026-10-31,2026-11-03,OSP,0.49,10 days around BL,10.0,Vitol,2026-10-18 13:13:00,ETRM
+PH-2380,May,CRUDE,Arab Light,BUY,201000,2027-05-01,CIF,Ruwais,,2026-10-30,2026-11-01,OSP,0.37,10 days around BL,2.0,Vitol,2026-10-19 12:10:00,ETRM
+PH-2495,Apr,PRODUCT,Gasoil 500ppm,SELL,106000,2027-04-01,DES,Fujairah,Ningbo,2026-11-27,2026-12-01,MOPS gasoil,-0.94,BL month avg,1.0,Vitol,2026-10-20 09:18:00,ETRM
+PH-2270,May,CRUDE,Basrah Medium,SELL,349000,2027-05-01,DES,Fujairah,Chennai,2026-12-04,2026-12-07,Dated Brent,0.52,pricing month avg,1.0,Shell Trading,2026-10-20 14:21:00,BROKER
+PH-2415,Jun,PRODUCT,Jet A1,BUY,111000,2027-06-01,CIF,Fujairah,,2026-11-12,2026-11-15,Platts gasoline,-0.62,10 days around BL,1.0,Petronas Trading,2026-10-22 14:12:00,ETRM
+PH-2442,Jan,CRUDE,Basrah Medium,BUY,610000,2027-01-01,DES,Ras Tanura,,2026-11-21,2026-11-23,OSP,-0.69,10 days around BL,1.0,Aramco Trading,2026-10-22 16:00:00,ETRM
+PH-2469,May,CRUDE,Upper Zakum,BUY,321000,2027-05-01,CIF,Fujairah,,2026-12-01,2026-12-06,OSP,1.49,pricing month avg,2.0,Kuwait Petroleum,2026-10-22 16:16:00,ETRM
+PH-2489,Mar,PRODUCT,Gasoline 92,SELL,188000,2027-03-01,DES,Fujairah,Yokohama,2026-11-25,2026-11-30,Singapore gasoline,1.56,pricing month avg,2.0,Petronas Trading,2026-10-23 12:47:00,ETRM
+PH-2419,Jun,CRUDE,Murban,BUY,407000,2027-06-01,DES,Mina Al Ahmadi,,2026-11-22,2026-11-26,Dubai,0.94,pricing month avg,10.0,Trafigura,2026-10-23 14:47:00,MANUAL
+PH-2276,Jun,PRODUCT,Gasoline 92,BUY,87000,2027-06-01,DES,Jebel Ali,,2026-11-24,2026-11-28,Platts gasoline,0.37,5 days around BL,2.0,Total Energies,2026-10-23 15:06:00,ETRM
+PH-2314,Feb,CRUDE,Arab Light,SELL,729000,2027-02-01,FOB,Ruwais,Ningbo,2026-11-21,2026-11-23,Murban IFAD,0.54,pricing month avg,1.0,Vitol,2026-10-25 17:43:00,MANUAL
+PH-2499,Jan,CRUDE,Arab Medium,SELL,748000,2027-01-01,CIF,Jebel Ali,Chennai,2026-11-24,2026-11-26,Dubai,-0.64,pricing month avg,1.0,ADNOC Trading,2026-10-25 17:50:00,MANUAL
+PH-2363,Apr,PRODUCT,Gasoline 92,BUY,221000,2027-04-01,CFR,Mina Al Ahmadi,,2026-11-13,2026-11-17,Singapore gasoline,1.84,pricing month avg,10.0,BP Trading,2026-10-26 10:25:00,ETRM
+PH-2313,Mar,CRUDE,Arab Medium,BUY,180000,2027-03-01,CFR,Ras Tanura,,2026-11-16,2026-11-20,Dated Brent,-0.76,5 days around BL,5.0,Gunvor,2026-10-26 17:45:00,MANUAL
+PH-2342,Apr,PRODUCT,Gasoil 500ppm,SELL,73000,2027-04-01,FOB,Ras Tanura,Mumbai,2026-11-29,2026-12-01,Platts gasoil,-0.9,10 days around BL,2.0,Vitol,2026-10-28 14:23:00,MANUAL
+PH-2483,Mar,CRUDE,Arab Heavy,BUY,638000,2027-03-01,CFR,Ruwais,,2026-12-07,2026-12-09,OSP,1.58,pricing month avg,10.0,Gulf Petro Trading,2026-10-28 16:29:00,ETRM
+PH-2253,Apr,PRODUCT,Gasoline 95,BUY,435000,2027-04-01,DES,Ras Tanura,,2026-11-24,2026-11-26,MOPS gasoil,1.25,BL month avg,5.0,Trafigura,2026-10-29 09:49:00,ETRM
+PH-2288,Apr,CRUDE,Oman,SELL,508000,2027-04-01,DES,Jebel Ali,Ningbo,2026-11-15,2026-11-19,Dated Brent,0.12,pricing month avg,10.0,Gulf Petro Trading,2026-10-30 09:53:00,ETRM
+PH-2374,Feb,CRUDE,Basrah Medium,BUY,603000,2027-02-01,CIF,Ras Tanura,,2026-12-07,2026-12-12,Dated Brent,0.7,pricing month avg,5.0,ADNOC Trading,2026-10-30 12:14:00,BROKER
+PH-2306,Jan,CRUDE,Basrah Medium,SELL,127000,2027-01-01,CFR,Fujairah,Mumbai,2026-11-12,2026-11-17,Murban IFAD,1.98,5 days around BL,2.0,ADNOC Trading,2026-10-30 13:59:00,ETRM
+PH-2414,Feb,CRUDE,Arab Medium,BUY,654000,2027-02-01,DES,Mina Al Ahmadi,,2026-11-24,2026-11-26,Murban IFAD,0.26,10 days around BL,2.0,Gunvor,2026-10-31 12:05:00,MANUAL
+PH-2361,May,CRUDE,Dubai,SELL,398000,2027-05-01,CIF,Mina Al Ahmadi,Chennai,2026-12-04,2026-12-06,OSP,-0.49,10 days around BL,2.0,Vitol,2026-10-31 12:19:00,ETRM
+PH-2487,Mar,CRUDE,Upper Zakum,BUY,120000,2027-03-01,CIF,Mina Al Ahmadi,,2026-11-17,2026-11-21,Murban IFAD,0.73,pricing month avg,5.0,BP Trading,2026-10-31 13:43:00,BROKER
+PH-2330,Jun,PRODUCT,Gasoline 92,SELL,127000,2027-06-01,DES,Ras Tanura,Yokohama,2026-11-23,2026-11-28,Singapore gasoline,0.56,5 days around BL,10.0,Aramco Trading,2026-10-31 14:20:00,ETRM
+PH-2473,May,CRUDE,Dubai,BUY,423000,2027-05-01,CIF,Ruwais,,2026-12-04,2026-12-06,Dubai,0.95,5 days around BL,5.0,Aramco Trading,2026-11-01 14:36:00,ETRM
+PH-2295,Mar,CRUDE,Dubai,BUY,217000,2027-03-01,CIF,Mina Al Ahmadi,,2026-11-13,2026-11-17,Murban IFAD,0.38,5 days around BL,1.0,Total Energies,2026-11-02 09:15:00,MANUAL
+PH-2337,Mar,CRUDE,Arab Heavy,BUY,754000,2027-03-01,FOB,Ruwais,,2026-12-09,2026-12-13,Platts Dubai,1.01,pricing month avg,2.0,Gunvor,2026-11-02 13:59:00,ETRM
+PH-2398,Jan,PRODUCT,Gasoil 500ppm,BUY,151000,2027-01-01,CFR,Ras Tanura,,2026-12-06,2026-12-08,Platts gasoline,-0.93,BL month avg,2.0,Petronas Trading,2026-11-03 15:51:00,ETRM
+PH-2357,Feb,CRUDE,Murban,SELL,247000,2027-02-01,CIF,Mina Al Ahmadi,Yokohama,2026-11-18,2026-11-22,Platts Dubai,0.7,10 days around BL,5.0,Total Energies,2026-11-04 10:50:00,ETRM
+PH-2277,Apr,CRUDE,Upper Zakum,BUY,774000,2027-04-01,FOB,Mina Al Ahmadi,,2026-12-01,2026-12-03,OSP,1.24,5 days around BL,2.0,Kuwait Petroleum,2026-11-04 13:14:00,ETRM
+PH-2381,Jan,CRUDE,Oman,SELL,153000,2027-01-01,DES,Ras Tanura,Singapore,2026-12-03,2026-12-06,Dubai,-1.0,10 days around BL,1.0,Vitol,2026-11-04 17:14:00,BROKER
+PH-2310,May,CRUDE,Basrah Medium,SELL,750000,2027-05-01,FOB,Jebel Ali,Singapore,2026-12-09,2026-12-13,OSP,0.03,BL month avg,5.0,Vitol,2026-11-06 08:22:00,BROKER
+PH-2450,May,CRUDE,Upper Zakum,BUY,490000,2027-05-01,FOB,Ras Tanura,,2026-12-12,2026-12-16,OSP,1.23,pricing month avg,10.0,Trafigura,2026-11-06 13:48:00,BROKER
+PH-2470,Jun,CRUDE,Arab Medium,BUY,487000,2027-06-01,FOB,Fujairah,,2026-11-25,2026-11-27,Dubai,0.57,10 days around BL,2.0,Kuwait Petroleum,2026-11-07 09:11:00,MANUAL
+PH-2413,Jun,PRODUCT,Gasoline 95,BUY,239000,2027-06-01,DES,Ras Tanura,,2026-12-11,2026-12-14,Platts gasoline,-0.21,10 days around BL,5.0,Trafigura,2026-11-08 12:36:00,ETRM
+PH-2428,May,CRUDE,Murban,SELL,222000,2027-05-01,DES,Ras Tanura,Yokohama,2026-12-21,2026-12-25,Platts Dubai,-0.59,pricing month avg,5.0,Total Energies,2026-11-08 17:57:00,MANUAL
+PH-2255,Feb,CRUDE,Arab Light,SELL,689000,2027-02-01,FOB,Mina Al Ahmadi,Yokohama,2026-12-14,2026-12-17,Murban IFAD,-0.69,5 days around BL,1.0,Kuwait Petroleum,2026-11-09 08:22:00,BROKER
+PH-2393,Apr,PRODUCT,Gasoil 10ppm,BUY,50000,2027-04-01,CIF,Mina Al Ahmadi,,2026-12-08,2026-12-10,MOPS gasoil,1.95,10 days around BL,10.0,ADNOC Trading,2026-11-09 10:45:00,ETRM
+PH-2501,Jun,CRUDE,Basrah Medium,BUY,121000,2027-06-01,CFR,Ras Tanura,,2026-12-11,2026-12-14,Dubai,0.46,10 days around BL,5.0,Aramco Trading,2026-11-09 15:12:00,BROKER
+PH-2423,May,CRUDE,Upper Zakum,SELL,533000,2027-05-01,CFR,Fujairah,Mumbai,2026-12-11,2026-12-16,Murban IFAD,-0.09,10 days around BL,1.0,ADNOC Trading,2026-11-09 16:42:00,ETRM
+PH-2394,Jan,PRODUCT,Jet A1,SELL,408000,2027-01-01,FOB,Mina Al Ahmadi,Yokohama,2026-12-19,2026-12-21,Singapore gasoline,0.91,10 days around BL,1.0,Kuwait Petroleum,2026-11-10 17:03:00,MANUAL
+PH-2443,May,CRUDE,Murban,BUY,449000,2027-05-01,DES,Jebel Ali,,2026-11-25,2026-11-28,Dated Brent,0.68,10 days around BL,5.0,Gunvor,2026-11-12 09:06:00,ETRM
+PH-2302,Feb,CRUDE,Arab Medium,BUY,620000,2027-02-01,CFR,Fujairah,,2026-11-24,2026-11-28,Dated Brent,1.85,5 days around BL,10.0,Trafigura,2026-11-13 11:08:00,ETRM
+PH-2465,Feb,PRODUCT,Gasoil 10ppm,SELL,315000,2027-02-01,DES,Ras Tanura,Singapore,2026-12-17,2026-12-22,Platts gasoline,1.94,5 days around BL,1.0,Aramco Trading,2026-11-13 12:53:00,ETRM
+PH-2484,Jun,PRODUCT,Gasoline 95,BUY,216000,2027-06-01,CFR,Fujairah,,2026-12-09,2026-12-12,Platts gasoil,-0.19,5 days around BL,5.0,Vitol,2026-11-13 15:27:00,ETRM
+PH-2366,May,CRUDE,Dubai,BUY,137000,2027-05-01,FOB,Fujairah,,2026-12-27,2026-12-29,Platts Dubai,0.97,5 days around BL,2.0,Petronas Trading,2026-11-13 17:02:00,BROKER
+PH-2283,Feb,CRUDE,Oman,SELL,760000,2027-02-01,CFR,Fujairah,Singapore,2026-11-27,2026-12-02,Platts Dubai,1.85,10 days around BL,1.0,Petronas Trading,2026-11-14 11:41:00,BROKER
+PH-2426,Feb,PRODUCT,Jet A1,BUY,393000,2027-02-01,CIF,Mina Al Ahmadi,,2026-12-26,2026-12-30,Singapore gasoline,-0.46,BL month avg,10.0,Vitol,2026-11-14 12:46:00,BROKER
+PH-2379,Apr,CRUDE,Arab Light,SELL,569000,2027-04-01,CIF,Ruwais,Yokohama,2026-11-28,2026-12-03,OSP,0.48,5 days around BL,5.0,BP Trading,2026-11-14 16:36:00,ETRM
+PH-2491,Apr,CRUDE,Arab Heavy,SELL,135000,2027-04-01,DES,Mina Al Ahmadi,Ningbo,2026-12-14,2026-12-19,OSP,0.65,pricing month avg,2.0,Kuwait Petroleum,2026-11-14 17:29:00,BROKER
+PH-2352,Mar,CRUDE,Basrah Medium,BUY,272000,2027-03-01,DES,Fujairah,,2026-12-05,2026-12-08,Dated Brent,1.75,BL month avg,1.0,Gulf Petro Trading,2026-11-15 08:48:00,ETRM
+PH-2290,Jan,CRUDE,Basrah Medium,SELL,210000,2027-01-01,FOB,Jebel Ali,Chennai,2026-12-31,2027-01-04,Dubai,-0.32,10 days around BL,1.0,Kuwait Petroleum,2026-11-16 12:01:00,ETRM
+PH-2384,Jan,CRUDE,Arab Medium,SELL,493000,2027-01-01,CIF,Fujairah,Ningbo,2026-12-23,2026-12-27,Platts Dubai,0.93,pricing month avg,5.0,ADNOC Trading,2026-11-16 12:13:00,BROKER
+PH-2267,Feb,CRUDE,Basrah Medium,SELL,581000,2027-02-01,CFR,Ras Tanura,Yokohama,2026-12-22,2026-12-26,OSP,-0.01,10 days around BL,5.0,Petronas Trading,2026-11-16 14:52:00,BROKER
+PH-2479,Feb,CRUDE,Arab Medium,SELL,401000,2027-02-01,CFR,Ruwais,Mumbai,2026-12-05,2026-12-09,Platts Dubai,0.69,pricing month avg,5.0,Gunvor,2026-11-18 15:57:00,BROKER
+PH-2303,Jan,PRODUCT,Jet A1,BUY,388000,2027-01-01,CIF,Fujairah,,2026-12-07,2026-12-12,Platts gasoil,-0.46,pricing month avg,10.0,ADNOC Trading,2026-11-19 14:23:00,ETRM
+PH-2296,May,CRUDE,Upper Zakum,SELL,326000,2027-05-01,FOB,Mina Al Ahmadi,Chennai,2026-12-10,2026-12-12,Murban IFAD,-0.42,5 days around BL,5.0,Petronas Trading,2026-11-20 10:15:00,ETRM
+PH-2418,Feb,CRUDE,Dubai,BUY,505000,2027-02-01,DES,Jebel Ali,,2026-12-16,2026-12-18,OSP,1.69,BL month avg,5.0,Shell Trading,2026-11-21 12:17:00,MANUAL
+PH-2395,Jun,CRUDE,Upper Zakum,SELL,502000,2027-06-01,CFR,Fujairah,Singapore,2026-12-22,2026-12-27,Murban IFAD,1.83,pricing month avg,1.0,Vitol,2026-11-22 09:10:00,MANUAL
+PH-2317,Jan,CRUDE,Basrah Medium,BUY,798000,2027-01-01,CFR,Jebel Ali,,2026-12-26,2026-12-28,OSP,1.55,pricing month avg,5.0,Aramco Trading,2026-11-24 11:07:00,ETRM
+PH-2324,Apr,CRUDE,Arab Heavy,SELL,691000,2027-04-01,DES,Mina Al Ahmadi,Mumbai,2026-12-17,2026-12-20,Murban IFAD,0.5,5 days around BL,10.0,ADNOC Trading,2026-11-25 09:25:00,BROKER
+PH-2387,Apr,CRUDE,Arab Heavy,SELL,185000,2027-04-01,CIF,Mina Al Ahmadi,Ningbo,2026-12-11,2026-12-14,Murban IFAD,0.17,BL month avg,5.0,Total Energies,2026-11-26 11:03:00,ETRM
+PH-2498,Feb,CRUDE,Murban,BUY,498000,2027-02-01,FOB,Mina Al Ahmadi,,2026-12-26,2026-12-29,Dated Brent,0.56,5 days around BL,10.0,Petronas Trading,2026-11-26 12:12:00,ETRM
+PH-2293,Jan,PRODUCT,Jet A1,SELL,319000,2027-01-01,DES,Mina Al Ahmadi,Singapore,2026-12-09,2026-12-12,Singapore gasoline,-0.98,5 days around BL,2.0,Vitol,2026-11-27 12:18:00,ETRM
+PH-2396,Apr,PRODUCT,Gasoline 92,SELL,281000,2027-04-01,FOB,Ras Tanura,Yokohama,2027-01-05,2027-01-09,Platts gasoline,1.42,5 days around BL,1.0,Trafigura,2026-11-27 13:09:00,ETRM
+PH-2365,Jun,PRODUCT,Gasoline 95,BUY,121000,2027-06-01,CIF,Ruwais,,2026-12-23,2026-12-27,Singapore gasoline,1.37,BL month avg,10.0,Kuwait Petroleum,2026-11-28 15:37:00,MANUAL
+PH-2328,Feb,PRODUCT,Gasoil 500ppm,BUY,365000,2027-02-01,CFR,Ruwais,,2026-12-30,2027-01-04,Singapore gasoline,1.45,5 days around BL,5.0,Petronas Trading,2026-11-29 09:26:00,BROKER
+PH-2397,Jun,PRODUCT,Jet A1,SELL,396000,2027-06-01,FOB,Ruwais,Mumbai,2026-12-25,2026-12-28,Platts gasoil,0.67,pricing month avg,1.0,Gunvor,2026-11-29 09:51:00,ETRM
+PH-2372,May,PRODUCT,Gasoline 95,SELL,466000,2027-05-01,CFR,Ras Tanura,Yokohama,2026-12-14,2026-12-17,Platts gasoline,-0.08,pricing month avg,5.0,Vitol,2026-11-29 16:24:00,MANUAL
+PH-2400,Mar,PRODUCT,Gasoil 10ppm,BUY,381000,2027-03-01,DES,Ras Tanura,,2027-01-10,2027-01-15,Platts gasoline,-0.74,10 days around BL,2.0,Total Energies,2026-11-30 11:41:00,BROKER
+PH-2359,Apr,PRODUCT,Gasoline 95,BUY,445000,2027-04-01,FOB,Jebel Ali,,2026-12-25,2026-12-27,Platts gasoil,-0.54,pricing month avg,10.0,BP Trading,2026-11-30 13:06:00,ETRM
+PH-2368,Jun,CRUDE,Arab Light,SELL,207000,2027-06-01,FOB,Fujairah,Ningbo,2027-01-05,2027-01-07,Dated Brent,-0.06,10 days around BL,2.0,Aramco Trading,2026-11-30 15:22:00,MANUAL
+PH-2377,May,CRUDE,Arab Heavy,SELL,399000,2027-05-01,CIF,Ruwais,Singapore,2026-12-28,2026-12-30,Murban IFAD,1.98,pricing month avg,2.0,Trafigura,2026-12-01 10:45:00,ETRM
+PH-2392,Mar,PRODUCT,Gasoil 10ppm,BUY,152000,2027-03-01,DES,Jebel Ali,,2026-12-30,2027-01-02,MOPS gasoil,0.78,10 days around BL,2.0,Aramco Trading,2026-12-01 11:09:00,ETRM
+PH-2488,Apr,CRUDE,Arab Medium,SELL,728000,2027-04-01,CIF,Jebel Ali,Mumbai,2027-01-10,2027-01-13,Dated Brent,0.89,10 days around BL,1.0,Gulf Petro Trading,2026-12-02 10:21:00,ETRM
+PH-2300,Jun,CRUDE,Arab Heavy,SELL,481000,2027-06-01,CFR,Mina Al Ahmadi,Singapore,2027-01-06,2027-01-11,Murban IFAD,1.37,5 days around BL,1.0,BP Trading,2026-12-03 09:35:00,MANUAL
+PH-2325,Apr,CRUDE,Oman,SELL,151000,2027-04-01,CFR,Mina Al Ahmadi,Singapore,2027-01-13,2027-01-18,OSP,1.54,10 days around BL,2.0,Shell Trading,2026-12-03 13:48:00,MANUAL
+PH-2364,Mar,CRUDE,Murban,BUY,485000,2027-03-01,FOB,Mina Al Ahmadi,,2027-01-08,2027-01-12,Murban IFAD,-0.4,pricing month avg,1.0,Gunvor,2026-12-04 11:28:00,ETRM
+PH-2287,Jan,CRUDE,Arab Heavy,SELL,229000,2027-01-01,DES,Mina Al Ahmadi,Chennai,2027-01-19,2027-01-23,OSP,-0.12,10 days around BL,1.0,Gulf Petro Trading,2026-12-05 16:46:00,ETRM
+PH-2389,Jun,CRUDE,Arab Light,BUY,539000,2027-06-01,CFR,Mina Al Ahmadi,,2027-01-18,2027-01-20,Murban IFAD,0.88,10 days around BL,10.0,Aramco Trading,2026-12-06 13:03:00,MANUAL
+PH-2378,Feb,CRUDE,Basrah Medium,BUY,691000,2027-02-01,DES,Ras Tanura,,2027-01-12,2027-01-17,Dubai,0.9,BL month avg,10.0,Aramco Trading,2026-12-07 12:44:00,ETRM
+PH-2273,Apr,PRODUCT,Gasoil 500ppm,SELL,290000,2027-04-01,FOB,Jebel Ali,Chennai,2027-01-08,2027-01-13,Platts gasoil,0.14,5 days around BL,10.0,Aramco Trading,2026-12-08 08:39:00,ETRM
+PH-2329,Mar,CRUDE,Arab Light,BUY,585000,2027-03-01,DES,Fujairah,,2027-01-01,2027-01-03,Platts Dubai,0.57,10 days around BL,2.0,Petronas Trading,2026-12-08 11:02:00,BROKER
+PH-2494,Apr,CRUDE,Dubai,SELL,325000,2027-04-01,CIF,Mina Al Ahmadi,Chennai,2026-12-23,2026-12-28,Dated Brent,1.42,5 days around BL,5.0,Petronas Trading,2026-12-08 16:51:00,ETRM
+PH-2463,May,CRUDE,Murban,BUY,664000,2027-05-01,CIF,Jebel Ali,,2027-01-22,2027-01-27,OSP,0.18,5 days around BL,2.0,Gunvor,2026-12-09 16:32:00,ETRM
+PH-2351,Feb,CRUDE,Murban,SELL,116000,2027-02-01,CFR,Fujairah,Yokohama,2027-01-23,2027-01-28,Dubai,-0.01,10 days around BL,2.0,Gunvor,2026-12-09 16:41:00,ETRM
+PH-2472,Mar,CRUDE,Arab Medium,BUY,237000,2027-03-01,FOB,Jebel Ali,,2027-01-19,2027-01-22,Dated Brent,0.79,10 days around BL,5.0,Trafigura,2026-12-10 08:45:00,ETRM
+PH-2348,May,CRUDE,Arab Heavy,SELL,348000,2027-05-01,FOB,Ruwais,Ningbo,2027-01-02,2027-01-06,Dated Brent,-0.72,pricing month avg,1.0,Shell Trading,2026-12-10 14:43:00,BROKER
+PH-2486,Feb,CRUDE,Oman,SELL,407000,2027-02-01,DES,Ras Tanura,Yokohama,2027-01-25,2027-01-27,Dated Brent,-0.82,5 days around BL,10.0,Petronas Trading,2026-12-11 09:28:00,ETRM
+PH-2355,Mar,CRUDE,Dubai,SELL,678000,2027-03-01,FOB,Ras Tanura,Singapore,2027-01-06,2027-01-10,Dated Brent,0.22,10 days around BL,10.0,ADNOC Trading,2026-12-13 08:44:00,ETRM
+PH-2257,Mar,PRODUCT,Gasoil 10ppm,SELL,280000,2027-03-01,CFR,Ras Tanura,Mumbai,2027-01-21,2027-01-26,MOPS gasoil,1.55,pricing month avg,10.0,Trafigura,2026-12-13 13:51:00,ETRM
+PH-2269,Feb,CRUDE,Basrah Medium,SELL,129000,2027-02-01,FOB,Mina Al Ahmadi,Mumbai,2027-01-03,2027-01-07,OSP,-0.72,BL month avg,10.0,Gulf Petro Trading,2026-12-14 10:31:00,ETRM
+PH-2304,Apr,CRUDE,Basrah Medium,BUY,646000,2027-04-01,CIF,Jebel Ali,,2027-01-12,2027-01-17,Dubai,1.03,10 days around BL,10.0,Shell Trading,2026-12-14 14:32:00,BROKER
+PH-2254,Jan,CRUDE,Arab Light,SELL,256000,2027-01-01,FOB,Mina Al Ahmadi,Yokohama,2027-01-01,2027-01-06,Platts Dubai,0.4,5 days around BL,5.0,Vitol,2026-12-14 17:38:00,ETRM
+PH-2248,Jun,PRODUCT,Jet A1,SELL,180000,2027-06-01,CIF,Fujairah,Ningbo,,,Singapore gasoline,0.38,5 days around BL,2.0,Trafigura,2026-12-15 12:21:00,ETRM
+PH-2218,Feb,CRUDE,Basrah Medium,BUY,143000,2027-02-01,FOB,Fujairah,,,,OSP,-0.24,pricing month avg,5.0,Vitol,2026-12-15 12:33:00,ETRM
+PH-2411,Apr,CRUDE,Upper Zakum,BUY,404000,2027-04-01,DES,Mina Al Ahmadi,,2026-12-31,2027-01-02,Murban IFAD,0.65,10 days around BL,2.0,ADNOC Trading,2026-12-15 13:00:00,MANUAL
+PH-2242,May,CRUDE,Upper Zakum,SELL,195000,2027-05-01,CIF,Ras Tanura,Ningbo,,,Dated Brent,0.07,pricing month avg,5.0,Kuwait Petroleum,2026-12-15 13:29:00,ETRM
+PH-2209,Jan,CRUDE,Arab Light,SELL,117000,2027-01-01,CIF,Ras Tanura,Mumbai,,,Dated Brent,-0.34,pricing month avg,5.0,Kuwait Petroleum,2026-12-15 13:36:00,ETRM
+PH-2285,Feb,PRODUCT,Gasoil 500ppm,BUY,233000,2027-02-01,CIF,Jebel Ali,,2027-01-14,2027-01-16,Platts gasoil,-0.84,10 days around BL,1.0,Gulf Petro Trading,2026-12-15 15:28:00,ETRM
+PH-2308,May,CRUDE,Dubai,BUY,395000,2027-05-01,FOB,Fujairah,,2027-01-13,2027-01-15,OSP,0.26,10 days around BL,1.0,Gulf Petro Trading,2026-12-15 15:38:00,BROKER
+PH-2229,Apr,CRUDE,Arab Light,BUY,137000,2027-04-01,FOB,Mina Al Ahmadi,,,,Dated Brent,1.49,BL month avg,5.0,Trafigura,2026-12-15 16:16:00,ETRM
+PH-2403,May,CRUDE,Oman,BUY,280000,2027-05-01,FOB,Jebel Ali,,2027-01-14,2027-01-18,Dubai,1.84,pricing month avg,2.0,Gunvor,2026-12-15 16:19:00,ETRM
+PH-2264,Jan,CRUDE,Basrah Medium,BUY,133000,2027-01-01,DES,Ras Tanura,,2027-01-13,2027-01-17,Murban IFAD,1.06,5 days around BL,2.0,Total Energies,2026-12-16 09:34:00,ETRM
+PH-2436,Feb,CRUDE,Arab Medium,BUY,362000,2027-02-01,CFR,Ruwais,,2027-01-24,2027-01-28,OSP,-0.85,pricing month avg,1.0,Shell Trading,2026-12-16 13:51:00,ETRM
+PH-2480,Jan,CRUDE,Dubai,SELL,793000,2027-01-01,CFR,Mina Al Ahmadi,Chennai,2027-01-16,2027-01-21,Dubai,-0.97,5 days around BL,2.0,Shell Trading,2026-12-17 09:25:00,ETRM
+PH-2344,Mar,CRUDE,Dubai,BUY,488000,2027-03-01,CFR,Fujairah,,2027-01-11,2027-01-16,Platts Dubai,-0.17,BL month avg,1.0,Petronas Trading,2026-12-17 14:39:00,ETRM
+PH-2219,Feb,CRUDE,Murban,BUY,208000,2027-02-01,FOB,Jebel Ali,,,,Murban IFAD,0.38,5 days around BL,2.0,Gulf Petro Trading,2026-12-18 11:14:00,ETRM
+PH-2432,Mar,CRUDE,Dubai,SELL,333000,2027-03-01,FOB,Mina Al Ahmadi,Chennai,2027-01-05,2027-01-08,OSP,-0.49,5 days around BL,1.0,Total Energies,2026-12-18 12:49:00,BROKER
+PH-2243,May,CRUDE,Basrah Medium,BUY,361000,2027-05-01,FOB,Ras Tanura,,,,Dubai,0.07,5 days around BL,5.0,Kuwait Petroleum,2026-12-18 13:05:00,ETRM
+PH-2210,Jan,PRODUCT,Gasoline 92,SELL,216000,2027-01-01,CIF,Ras Tanura,Mumbai,,,Platts gasoil,0.06,5 days around BL,2.0,Vitol,2026-12-18 13:22:00,ETRM
+PH-2249,Jun,CRUDE,Arab Heavy,BUY,170000,2027-06-01,FOB,Fujairah,,,,Dubai,0.91,BL month avg,2.0,Total Energies,2026-12-18 13:34:00,ETRM
+PH-2427,Feb,CRUDE,Arab Medium,BUY,463000,2027-02-01,CFR,Jebel Ali,,2027-01-16,2027-01-21,Dubai,-0.22,5 days around BL,10.0,Gulf Petro Trading,2026-12-18 15:03:00,BROKER
+PH-2230,Apr,PRODUCT,Gasoil 500ppm,SELL,135000,2027-04-01,CIF,Fujairah,Mumbai,,,MOPS gasoil,1.17,5 days around BL,2.0,Kuwait Petroleum,2026-12-18 16:00:00,ETRM
+PH-2476,Feb,CRUDE,Arab Medium,BUY,369000,2027-02-01,FOB,Ruwais,,2027-01-21,2027-01-23,OSP,1.79,10 days around BL,5.0,Kuwait Petroleum,2026-12-19 08:49:00,ETRM
+PH-2211,Jan,PRODUCT,Jet A1,SELL,136000,2027-01-01,CIF,Fujairah,Yokohama,,,Platts gasoline,0.42,pricing month avg,5.0,Aramco Trading,2026-12-19 11:43:00,ETRM
+PH-2453,Jan,CRUDE,Dubai,SELL,457000,2027-01-01,CFR,Jebel Ali,Ningbo,2027-01-11,2027-01-15,OSP,-0.34,10 days around BL,1.0,Gulf Petro Trading,2026-12-19 13:28:00,ETRM
+PH-2339,Jun,CRUDE,Upper Zakum,BUY,729000,2027-06-01,DES,Fujairah,,2027-01-12,2027-01-15,Murban IFAD,0.36,5 days around BL,10.0,Aramco Trading,2026-12-19 15:48:00,BROKER
+PH-2353,Apr,PRODUCT,Gasoil 10ppm,BUY,54000,2027-04-01,CFR,Ras Tanura,,2027-01-31,2027-02-05,Platts gasoline,0.85,10 days around BL,10.0,ADNOC Trading,2026-12-20 08:34:00,BROKER
+PH-2260,Jun,PRODUCT,Jet A1,SELL,148000,2027-06-01,CFR,Ras Tanura,Yokohama,2027-01-29,2027-02-02,Platts gasoline,-0.11,5 days around BL,2.0,Shell Trading,2026-12-20 08:45:00,BROKER
+PH-2231,Apr,CRUDE,Arab Medium,BUY,577000,2027-04-01,FOB,Ras Tanura,,,,Dubai,1.28,5 days around BL,5.0,Vitol,2026-12-20 12:18:00,ETRM
+PH-2250,Jun,CRUDE,Dubai,SELL,157000,2027-06-01,CIF,Ras Tanura,Chennai,,,Platts Dubai,0.26,BL month avg,2.0,Shell Trading,2026-12-20 14:54:00,ETRM
+PH-2220,Feb,PRODUCT,Gasoil 500ppm,SELL,383000,2027-02-01,CIF,Ras Tanura,Singapore,,,Platts gasoline,-0.04,BL month avg,2.0,Gulf Petro Trading,2026-12-20 16:15:00,ETRM
+PH-2244,May,CRUDE,Upper Zakum,BUY,444000,2027-05-01,FOB,Fujairah,,,,Dubai,-0.45,BL month avg,2.0,Kuwait Petroleum,2026-12-21 09:29:00,ETRM
+PH-2221,Feb,PRODUCT,Gasoil 500ppm,BUY,119000,2027-02-01,FOB,Ruwais,,,,Singapore gasoline,1.11,BL month avg,1.0,Gulf Petro Trading,2026-12-21 14:22:00,ETRM
+PH-2222,Feb,CRUDE,Arab Light,BUY,473000,2027-02-01,FOB,Ruwais,,,,OSP,0.96,BL month avg,1.0,Trafigura,2026-12-22 11:34:00,ETRM
+PH-2212,Jan,CRUDE,Murban,BUY,128000,2027-01-01,FOB,Ruwais,,,,OSP,0.04,BL month avg,5.0,BP Trading,2026-12-22 11:41:00,ETRM
+PH-2245,May,CRUDE,Dubai,BUY,199000,2027-05-01,FOB,Fujairah,,,,Dated Brent,-0.2,5 days around BL,1.0,Gulf Petro Trading,2026-12-22 14:14:00,ETRM
+PH-2232,Apr,CRUDE,Upper Zakum,BUY,204000,2027-04-01,FOB,Jebel Ali,,,,Platts Dubai,1.31,BL month avg,1.0,Petronas Trading,2026-12-22 14:53:00,ETRM
+PH-2349,May,PRODUCT,Jet A1,SELL,295000,2027-05-01,FOB,Fujairah,Yokohama,2027-01-22,2027-01-26,Platts gasoline,1.89,BL month avg,10.0,Trafigura,2026-12-22 17:45:00,ETRM
+PH-2251,Jun,CRUDE,Murban,BUY,375000,2027-06-01,FOB,Jebel Ali,,,,Dated Brent,0.37,BL month avg,2.0,BP Trading,2026-12-23 14:46:00,ETRM
+PH-2223,Feb,CRUDE,Basrah Medium,BUY,242000,2027-02-01,FOB,Ruwais,,,,Dubai,1.12,5 days around BL,1.0,ADNOC Trading,2026-12-23 16:53:00,ETRM
+PH-2224,Feb,PRODUCT,Gasoil 500ppm,SELL,221000,2027-02-01,CIF,Ruwais,Yokohama,,,Singapore gasoline,1.23,BL month avg,1.0,Total Energies,2026-12-24 08:24:00,ETRM
+PH-2233,Apr,PRODUCT,Gasoline 92,SELL,166000,2027-04-01,CIF,Ruwais,Chennai,,,Platts gasoline,0.91,5 days around BL,1.0,Gulf Petro Trading,2026-12-24 09:56:00,ETRM
+PH-2246,May,PRODUCT,Gasoline 95,BUY,116000,2027-05-01,FOB,Fujairah,,,,Platts gasoil,1.33,BL month avg,2.0,Vitol,2026-12-24 15:42:00,ETRM
+PH-2213,Jan,CRUDE,Basrah Medium,BUY,429000,2027-01-01,FOB,Fujairah,,,,Dubai,-0.01,5 days around BL,5.0,Shell Trading,2026-12-24 17:27:00,ETRM
+PH-2320,Mar,CRUDE,Upper Zakum,BUY,356000,2027-03-01,CIF,Jebel Ali,,2027-02-08,2027-02-12,OSP,0.84,BL month avg,2.0,Kuwait Petroleum,2026-12-25 17:09:00,ETRM
+PH-2497,Feb,PRODUCT,Gasoil 10ppm,BUY,142000,2027-02-01,FOB,Ras Tanura,,2027-01-21,2027-01-26,Singapore gasoline,1.92,pricing month avg,10.0,Gunvor,2026-12-26 11:47:00,ETRM
+PH-2225,Feb,PRODUCT,Gasoline 92,BUY,108000,2027-02-01,FOB,Mina Al Ahmadi,,,,Singapore gasoline,0.82,pricing month avg,1.0,Trafigura,2026-12-26 12:13:00,ETRM
+PH-2214,Jan,CRUDE,Arab Heavy,SELL,106000,2027-01-01,CIF,Ras Tanura,Singapore,,,Platts Dubai,1.22,BL month avg,5.0,Vitol,2026-12-26 14:38:00,ETRM
+PH-2234,Apr,CRUDE,Oman,SELL,59000,2027-04-01,CIF,Fujairah,Mumbai,,,Platts Dubai,-0.25,pricing month avg,2.0,ADNOC Trading,2026-12-27 13:13:00,ETRM
+PH-2247,May,CRUDE,Basrah Medium,BUY,88300,2027-05-01,FOB,Mina Al Ahmadi,,,,Platts Dubai,0.35,5 days around BL,2.0,Vitol,2026-12-27 15:28:00,ETRM
+PH-2258,Mar,PRODUCT,Gasoline 92,BUY,314000,2027-03-01,DES,Ruwais,,2027-01-11,2027-01-14,Platts gasoil,0.67,pricing month avg,10.0,Petronas Trading,2026-12-27 15:28:00,ETRM
+PH-2215,Jan,PRODUCT,Jet A1,SELL,185550,2027-01-01,CIF,Ras Tanura,Singapore,,,MOPS gasoil,0.86,5 days around BL,2.0,Petronas Trading,2026-12-28 13:07:00,ETRM
+PH-2370,Mar,CRUDE,Murban,BUY,744000,2027-03-01,DES,Ras Tanura,,2027-01-18,2027-01-23,Dated Brent,1.21,pricing month avg,10.0,Kuwait Petroleum,2026-12-28 14:24:00,ETRM
+PH-2467,Feb,CRUDE,Upper Zakum,SELL,253000,2027-02-01,FOB,Fujairah,Mumbai,2027-01-17,2027-01-21,Dubai,1.43,BL month avg,10.0,Petronas Trading,2026-12-28 15:30:00,ETRM
+PH-2226,Feb,CRUDE,Arab Light,BUY,377000,2027-02-01,FOB,Ras Tanura,,,,Murban IFAD,0.67,5 days around BL,5.0,Vitol,2026-12-29 08:32:00,ETRM
+PH-2485,Apr,CRUDE,Dubai,SELL,561000,2027-04-01,FOB,Jebel Ali,Yokohama,2027-01-16,2027-01-19,Murban IFAD,0.67,10 days around BL,2.0,Vitol,2026-12-29 10:30:00,ETRM
+PH-2311,Mar,CRUDE,Basrah Medium,SELL,746000,2027-03-01,DES,Ras Tanura,Ningbo,2027-01-16,2027-01-18,Dated Brent,-0.4,pricing month avg,1.0,BP Trading,2026-12-29 12:32:00,MANUAL
+PH-2291,Mar,CRUDE,Oman,SELL,106000,2027-03-01,FOB,Fujairah,Singapore,2027-01-17,2027-01-22,Murban IFAD,-0.72,pricing month avg,10.0,Total Energies,2026-12-29 15:21:00,ETRM
+PH-2456,Jan,CRUDE,Arab Medium,SELL,155000,2027-01-01,CIF,Jebel Ali,Mumbai,2027-01-25,2027-01-27,OSP,0.16,10 days around BL,10.0,BP Trading,2026-12-30 08:24:00,ETRM
+PH-2429,Feb,PRODUCT,Gasoil 10ppm,BUY,220000,2027-02-01,FOB,Ruwais,,2027-01-29,2027-01-31,Singapore gasoline,-0.18,pricing month avg,2.0,Gunvor,2026-12-30 09:08:00,BROKER
+PH-2451,May,CRUDE,Murban,SELL,559000,2027-05-01,CIF,Mina Al Ahmadi,Singapore,2027-01-13,2027-01-16,Murban IFAD,0.13,10 days around BL,5.0,Aramco Trading,2026-12-30 12:08:00,ETRM
+PH-2335,Jun,CRUDE,Arab Light,BUY,527000,2027-06-01,DES,Fujairah,,2027-01-11,2027-01-16,Dubai,1.81,5 days around BL,1.0,ADNOC Trading,2026-12-30 12:36:00,BROKER
+PH-2235,Apr,CRUDE,Dubai,BUY,281000,2027-04-01,FOB,Fujairah,,,,Platts Dubai,1.35,BL month avg,1.0,Vitol,2026-12-30 14:01:00,ETRM
+PH-2227,Feb,PRODUCT,Gasoil 500ppm,SELL,134000,2027-02-01,CIF,Mina Al Ahmadi,Yokohama,,,Singapore gasoline,0.66,BL month avg,5.0,Gulf Petro Trading,2026-12-30 14:42:00,ETRM
+PH-2216,Jan,PRODUCT,Gasoline 92,SELL,101000,2027-01-01,CIF,Ras Tanura,Ningbo,,,Platts gasoline,1.18,5 days around BL,5.0,Trafigura,2026-12-31 10:23:00,ETRM
+PH-2228,Feb,CRUDE,Upper Zakum,BUY,578000,2027-02-01,FOB,Jebel Ali,,,,Dubai,-0.02,pricing month avg,1.0,Petronas Trading,2026-12-31 12:29:00,ETRM
+PH-2275,Apr,PRODUCT,Jet A1,BUY,137000,2027-04-01,CIF,Ruwais,,2027-01-15,2027-01-20,Platts gasoline,1.74,pricing month avg,2.0,Gunvor,2026-12-31 12:29:00,ETRM
+PH-2388,Jan,CRUDE,Arab Light,SELL,782000,2027-01-01,CIF,Ras Tanura,Yokohama,2027-01-17,2027-01-19,Murban IFAD,0.49,5 days around BL,5.0,Vitol,2026-12-31 13:08:00,ETRM
+PH-2437,Apr,CRUDE,Arab Light,SELL,241000,2027-04-01,DES,Mina Al Ahmadi,Ningbo,2027-02-01,2027-02-05,OSP,1.64,BL month avg,5.0,BP Trading,2027-01-01 10:07:00,MANUAL
+PH-2464,Apr,CRUDE,Murban,SELL,800000,2027-04-01,DES,Fujairah,Yokohama,2027-02-13,2027-02-16,Platts Dubai,0.7,pricing month avg,10.0,BP Trading,2027-01-02 08:14:00,MANUAL
+PH-2279,Feb,PRODUCT,Gasoline 92,BUY,475000,2027-02-01,CFR,Jebel Ali,,2027-01-28,2027-02-02,MOPS gasoil,1.41,10 days around BL,1.0,Vitol,2027-01-02 11:55:00,MANUAL
+PH-2236,Apr,PRODUCT,Gasoline 95,BUY,150000,2027-04-01,FOB,Fujairah,,,,Platts gasoline,1.07,BL month avg,2.0,ADNOC Trading,2027-01-02 15:14:00,ETRM
+PH-2265,Jun,PRODUCT,Gasoil 500ppm,SELL,80000,2027-06-01,DES,Ras Tanura,Mumbai,2027-01-31,2027-02-04,Platts gasoil,1.07,10 days around BL,5.0,Aramco Trading,2027-01-02 16:31:00,MANUAL
+PH-2438,Apr,CRUDE,Dubai,SELL,531000,2027-04-01,FOB,Fujairah,Singapore,2027-01-19,2027-01-22,Dated Brent,0.25,10 days around BL,10.0,Vitol,2027-01-02 17:24:00,ETRM
+PH-2217,Jan,CRUDE,Arab Light,BUY,475225,2027-01-01,FOB,Ruwais,,,,Platts Dubai,-0.46,pricing month avg,2.0,Trafigura,2027-01-03 08:15:00,ETRM
+PH-2475,Jun,PRODUCT,Gasoil 10ppm,BUY,278000,2027-06-01,DES,Jebel Ali,,2027-01-19,2027-01-22,Platts gasoline,1.4,BL month avg,2.0,Total Energies,2027-01-03 08:51:00,ETRM
+PH-2422,Jun,CRUDE,Arab Light,SELL,150000,2027-06-01,CIF,Fujairah,Ningbo,2027-01-26,2027-01-29,Dated Brent,0.95,BL month avg,1.0,Gunvor,2027-01-03 10:41:00,ETRM
+PH-2237,Apr,PRODUCT,Gasoline 92,BUY,94000,2027-04-01,FOB,Ras Tanura,,,,Platts gasoline,0.82,pricing month avg,2.0,Shell Trading,2027-01-04 09:49:00,ETRM
+PH-2452,May,CRUDE,Basrah Medium,SELL,140000,2027-05-01,CFR,Ruwais,Chennai,2027-02-04,2027-02-06,Dubai,0.65,BL month avg,5.0,Aramco Trading,2027-01-05 11:11:00,BROKER
+PH-2282,May,PRODUCT,Jet A1,BUY,350000,2027-05-01,DES,Mina Al Ahmadi,,2027-02-10,2027-02-12,Singapore gasoline,0.22,5 days around BL,1.0,BP Trading,2027-01-05 11:28:00,MANUAL
+PH-2238,Apr,PRODUCT,Jet A1,BUY,101000,2027-04-01,FOB,Ras Tanura,,,,MOPS gasoil,1.25,pricing month avg,1.0,Kuwait Petroleum,2027-01-05 12:02:00,ETRM
+PH-2292,Mar,PRODUCT,Jet A1,SELL,76000,2027-03-01,FOB,Jebel Ali,Mumbai,2027-01-25,2027-01-27,Platts gasoil,0.99,10 days around BL,10.0,Total Energies,2027-01-05 12:13:00,BROKER
+PH-2239,Apr,PRODUCT,Gasoline 92,BUY,143000,2027-04-01,FOB,Mina Al Ahmadi,,,,Singapore gasoline,-0.27,5 days around BL,1.0,Shell Trading,2027-01-06 08:45:00,ETRM
+PH-2347,Jun,CRUDE,Oman,BUY,518000,2027-06-01,CIF,Mina Al Ahmadi,,2027-02-04,2027-02-09,Dated Brent,0.42,pricing month avg,5.0,Vitol,2027-01-06 15:58:00,ETRM
+PH-2346,Mar,CRUDE,Oman,BUY,409000,2027-03-01,DES,Jebel Ali,,2027-02-20,2027-02-23,Dubai,-0.17,pricing month avg,10.0,Aramco Trading,2027-01-08 15:03:00,ETRM
+PH-2458,Apr,PRODUCT,Gasoline 95,SELL,374000,2027-04-01,FOB,Mina Al Ahmadi,Chennai,2027-02-06,2027-02-10,MOPS gasoil,-0.58,BL month avg,1.0,Kuwait Petroleum,2027-01-08 17:25:00,BROKER
+PH-2334,Jan,PRODUCT,Gasoline 95,SELL,398000,2027-01-01,DES,Ruwais,Mumbai,2027-01-19,2027-01-22,Platts gasoil,0.95,5 days around BL,5.0,Shell Trading,2027-01-09 08:58:00,ETRM
+PH-2240,Apr,CRUDE,Murban,BUY,512000,2027-04-01,FOB,Ras Tanura,,,,Murban IFAD,1.4,pricing month avg,5.0,BP Trading,2027-01-09 09:46:00,ETRM
+PH-2447,Mar,CRUDE,Upper Zakum,SELL,236000,2027-03-01,CFR,Mina Al Ahmadi,Yokohama,2027-02-14,2027-02-18,Dated Brent,-0.4,5 days around BL,5.0,Petronas Trading,2027-01-09 10:45:00,ETRM
+PH-2425,Jan,CRUDE,Dubai,BUY,797000,2027-01-01,CFR,Jebel Ali,,2027-01-20,2027-01-25,Murban IFAD,1.72,10 days around BL,10.0,ADNOC Trading,2027-01-09 17:45:00,BROKER
+PH-2382,Jun,CRUDE,Oman,SELL,532000,2027-06-01,CIF,Ruwais,Singapore,2027-02-20,2027-02-22,OSP,1.19,BL month avg,1.0,BP Trading,2027-01-11 13:56:00,ETRM
+PH-2241,Apr,CRUDE,Dubai,BUY,234400,2027-04-01,FOB,Jebel Ali,,,,Murban IFAD,0.61,BL month avg,2.0,Petronas Trading,2027-01-11 14:43:00,ETRM
+PH-2471,May,CRUDE,Arab Medium,BUY,593000,2027-05-01,DES,Mina Al Ahmadi,,2027-02-24,2027-02-26,OSP,0.26,BL month avg,10.0,Trafigura,2027-01-11 15:50:00,MANUAL
+PH-2261,Feb,PRODUCT,Jet A1,BUY,407000,2027-02-01,FOB,Mina Al Ahmadi,,2027-02-22,2027-02-24,MOPS gasoil,-0.15,10 days around BL,10.0,BP Trading,2027-01-12 10:03:00,ETRM
+PH-2468,May,PRODUCT,Gasoil 10ppm,BUY,72000,2027-05-01,FOB,Mina Al Ahmadi,,2027-02-01,2027-02-04,Platts gasoline,-0.56,pricing month avg,5.0,Vitol,2027-01-12 16:25:00,BROKER
+PH-2421,Mar,CRUDE,Basrah Medium,SELL,506000,2027-03-01,CFR,Ruwais,Chennai,2027-01-24,2027-01-27,Platts Dubai,0.34,10 days around BL,5.0,BP Trading,2027-01-13 10:53:00,ETRM
+PH-2280,May,CRUDE,Arab Light,BUY,649000,2027-05-01,CFR,Mina Al Ahmadi,,2027-02-21,2027-02-25,Murban IFAD,0.14,5 days around BL,1.0,Petronas Trading,2027-01-13 11:30:00,ETRM
+PH-2376,Apr,PRODUCT,Gasoil 10ppm,BUY,493000,2027-04-01,CFR,Mina Al Ahmadi,,2027-02-08,2027-02-11,Singapore gasoline,0.9,pricing month avg,2.0,Trafigura,2027-01-14 11:51:00,ETRM
+PH-2454,Jun,CRUDE,Arab Light,BUY,490000,2027-06-01,CFR,Ras Tanura,,2027-02-18,2027-02-22,Murban IFAD,1.73,5 days around BL,10.0,Gunvor,2027-01-15 08:18:00,ETRM
+PH-2433,May,PRODUCT,Gasoil 10ppm,BUY,74000,2027-05-01,DES,Ras Tanura,,2027-02-20,2027-02-25,Platts gasoil,0.64,10 days around BL,2.0,Trafigura,2027-01-15 08:19:00,MANUAL
+PH-2375,Mar,PRODUCT,Gasoline 95,BUY,343000,2027-03-01,FOB,Ruwais,,2027-02-11,2027-02-15,Platts gasoil,0.64,10 days around BL,1.0,Petronas Trading,2027-01-15 11:19:00,ETRM
+PH-2439,May,PRODUCT,Gasoil 500ppm,BUY,299000,2027-05-01,FOB,Ras Tanura,,2027-02-21,2027-02-26,Singapore gasoline,-0.22,5 days around BL,1.0,Petronas Trading,2027-01-16 16:49:00,BROKER
+PH-2408,Apr,PRODUCT,Gasoil 10ppm,SELL,181000,2027-04-01,DES,Ruwais,Mumbai,2027-01-27,2027-01-29,MOPS gasoil,1.91,10 days around BL,10.0,Total Energies,2027-01-17 13:34:00,MANUAL
+PH-2462,Apr,CRUDE,Upper Zakum,SELL,664000,2027-04-01,CFR,Fujairah,Chennai,2027-02-07,2027-02-09,Dated Brent,-0.41,BL month avg,1.0,ADNOC Trading,2027-01-17 16:40:00,ETRM
+PH-2445,Jan,CRUDE,Basrah Medium,SELL,446000,2027-01-01,FOB,Ruwais,Mumbai,2027-02-22,2027-02-24,Dubai,0.98,pricing month avg,10.0,ADNOC Trading,2027-01-17 16:47:00,ETRM
+PH-2444,Jan,PRODUCT,Gasoline 92,BUY,409000,2027-01-01,DES,Fujairah,,2027-01-29,2027-02-01,MOPS gasoil,1.47,10 days around BL,1.0,Shell Trading,2027-01-17 17:12:00,ETRM
+PH-2434,Jun,PRODUCT,Jet A1,BUY,264000,2027-06-01,CFR,Ras Tanura,,2027-03-01,2027-03-03,Platts gasoline,1.35,10 days around BL,2.0,Kuwait Petroleum,2027-01-18 11:49:00,ETRM
+PH-2417,May,CRUDE,Arab Medium,BUY,676000,2027-05-01,DES,Jebel Ali,,2027-02-16,2027-02-20,OSP,0.15,10 days around BL,10.0,ADNOC Trading,2027-01-19 10:17:00,MANUAL
+PH-2274,Feb,CRUDE,Murban,BUY,544000,2027-02-01,CIF,Jebel Ali,,2027-02-04,2027-02-09,OSP,1.71,BL month avg,5.0,ADNOC Trading,2027-01-19 12:22:00,ETRM
+PH-2460,May,CRUDE,Upper Zakum,BUY,356000,2027-05-01,CFR,Jebel Ali,,2027-02-10,2027-02-15,OSP,-0.62,pricing month avg,1.0,Shell Trading,2027-01-19 17:04:00,ETRM
+PH-2412,Jan,PRODUCT,Jet A1,BUY,152000,2027-01-01,CIF,Jebel Ali,,2027-01-31,2027-02-03,Singapore gasoline,1.93,10 days around BL,1.0,Shell Trading,2027-01-20 14:30:00,MANUAL
+PH-2440,Jun,CRUDE,Oman,BUY,635000,2027-06-01,DES,Jebel Ali,,2027-02-26,2027-03-01,Platts Dubai,0.99,10 days around BL,2.0,Aramco Trading,2027-01-20 17:03:00,ETRM
+PH-2360,Jan,CRUDE,Upper Zakum,SELL,235000,2027-01-01,DES,Mina Al Ahmadi,Chennai,2027-02-12,2027-02-17,OSP,0.54,BL month avg,1.0,Gulf Petro Trading,2027-01-22 13:35:00,ETRM
+PH-2301,Mar,PRODUCT,Jet A1,BUY,220000,2027-03-01,CFR,Ruwais,,2027-02-12,2027-02-16,Platts gasoline,-0.61,BL month avg,5.0,Aramco Trading,2027-01-24 14:41:00,ETRM
+PH-2358,May,CRUDE,Arab Medium,SELL,337000,2027-05-01,CFR,Ras Tanura,Ningbo,2027-02-25,2027-03-02,Dated Brent,1.35,10 days around BL,10.0,Trafigura,2027-01-25 13:35:00,MANUAL
+PH-2441,Jun,CRUDE,Basrah Medium,BUY,269000,2027-06-01,CIF,Jebel Ali,,2027-03-07,2027-03-11,Dated Brent,1.91,BL month avg,2.0,Aramco Trading,2027-01-25 14:25:00,ETRM
+PH-2391,Feb,PRODUCT,Gasoline 92,SELL,472000,2027-02-01,FOB,Fujairah,Yokohama,2027-02-27,2027-03-01,MOPS gasoil,1.41,BL month avg,10.0,Gulf Petro Trading,2027-01-25 15:55:00,ETRM
+PH-2466,May,CRUDE,Dubai,SELL,701000,2027-05-01,DES,Fujairah,Chennai,2027-03-09,2027-03-13,Murban IFAD,0.22,5 days around BL,10.0,Gunvor,2027-01-25 17:00:00,BROKER
+PH-2322,Apr,PRODUCT,Gasoline 95,BUY,282000,2027-04-01,DES,Ruwais,,2027-02-08,2027-02-11,MOPS gasoil,0.45,pricing month avg,5.0,Kuwait Petroleum,2027-01-26 10:20:00,ETRM
+PH-2409,Jan,CRUDE,Murban,BUY,562000,2027-01-01,FOB,Jebel Ali,,2027-02-07,2027-02-11,Dubai,-0.22,BL month avg,1.0,BP Trading,2027-01-26 10:56:00,MANUAL
+PH-2457,May,PRODUCT,Gasoil 10ppm,BUY,408000,2027-05-01,CFR,Jebel Ali,,2027-02-27,2027-03-01,Platts gasoil,0.82,5 days around BL,10.0,Total Energies,2027-01-26 14:52:00,ETRM
+PH-2405,May,CRUDE,Arab Medium,SELL,473000,2027-05-01,FOB,Jebel Ali,Ningbo,2027-02-28,2027-03-05,Platts Dubai,-0.03,pricing month avg,10.0,Petronas Trading,2027-01-26 15:41:00,ETRM
+PH-2478,Mar,CRUDE,Murban,SELL,115000,2027-03-01,CFR,Jebel Ali,Ningbo,2027-02-11,2027-02-15,Platts Dubai,-0.32,pricing month avg,10.0,Total Energies,2027-01-27 17:00:00,ETRM
+PH-2424,May,CRUDE,Upper Zakum,BUY,593000,2027-05-01,CFR,Jebel Ali,,2027-02-28,2027-03-04,OSP,-0.22,5 days around BL,2.0,Vitol,2027-01-28 16:48:00,ETRM
+PH-2263,Mar,CRUDE,Upper Zakum,BUY,735000,2027-03-01,CIF,Jebel Ali,,2027-02-14,2027-02-17,Platts Dubai,0.98,pricing month avg,2.0,Vitol,2027-01-29 16:04:00,ETRM
+PH-2449,Feb,PRODUCT,Gasoline 92,BUY,124000,2027-02-01,FOB,Jebel Ali,,2027-02-26,2027-03-01,MOPS gasoil,1.44,BL month avg,2.0,Petronas Trading,2027-01-29 16:24:00,ETRM
+PH-2289,Jan,CRUDE,Oman,BUY,669000,2027-01-01,FOB,Ruwais,,2027-03-15,2027-03-19,Dubai,0.06,10 days around BL,1.0,Shell Trading,2027-01-29 17:19:00,ETRM
+PH-2490,Feb,PRODUCT,Gasoil 10ppm,SELL,330000,2027-02-01,FOB,Ras Tanura,Ningbo,2027-02-11,2027-02-16,Singapore gasoline,0.85,BL month avg,10.0,Shell Trading,2027-01-31 11:15:00,ETRM
+PH-2262,Apr,PRODUCT,Gasoline 95,SELL,345000,2027-04-01,CFR,Ras Tanura,Yokohama,2027-02-19,2027-02-22,Platts gasoil,-0.64,10 days around BL,2.0,Aramco Trading,2027-01-31 14:28:00,MANUAL
+PH-2312,May,CRUDE,Murban,SELL,465000,2027-05-01,FOB,Jebel Ali,Mumbai,2027-03-04,2027-03-08,Murban IFAD,1.67,10 days around BL,10.0,BP Trading,2027-02-01 10:31:00,MANUAL
+PH-2345,Feb,PRODUCT,Gasoil 10ppm,SELL,356000,2027-02-01,DES,Ruwais,Yokohama,2027-02-26,2027-02-28,Singapore gasoline,0.62,BL month avg,2.0,Aramco Trading,2027-02-01 12:14:00,BROKER
+PH-2369,Jan,CRUDE,Oman,BUY,407000,2027-01-01,CFR,Ras Tanura,,2027-02-19,2027-02-21,OSP,1.03,pricing month avg,2.0,Aramco Trading,2027-02-02 10:35:00,ETRM
+PH-2278,May,PRODUCT,Gasoil 500ppm,BUY,371000,2027-05-01,FOB,Mina Al Ahmadi,,2027-03-04,2027-03-09,Platts gasoil,0.09,pricing month avg,1.0,Shell Trading,2027-02-03 13:47:00,MANUAL
+PH-2435,May,CRUDE,Dubai,SELL,264000,2027-05-01,CIF,Ruwais,Ningbo,2027-03-20,2027-03-25,Murban IFAD,-0.3,BL month avg,1.0,Gulf Petro Trading,2027-02-03 17:42:00,MANUAL
+PH-2430,Apr,CRUDE,Basrah Medium,SELL,104000,2027-04-01,CFR,Ras Tanura,Ningbo,2027-03-20,2027-03-23,Dated Brent,1.27,pricing month avg,1.0,Petronas Trading,2027-02-04 08:40:00,ETRM
+PH-2298,May,PRODUCT,Gasoline 92,BUY,281000,2027-05-01,CFR,Ras Tanura,,2027-02-17,2027-02-21,Singapore gasoline,0.93,BL month avg,10.0,Gunvor,2027-02-04 17:35:00,ETRM
+PH-2321,Jun,CRUDE,Oman,BUY,142000,2027-06-01,CFR,Fujairah,,2027-02-21,2027-02-23,Platts Dubai,1.3,10 days around BL,1.0,Gunvor,2027-02-06 16:18:00,ETRM
+PH-2266,Jan,CRUDE,Oman,BUY,356000,2027-01-01,FOB,Jebel Ali,,2027-02-22,2027-02-25,Platts Dubai,0.73,pricing month avg,10.0,Aramco Trading,2027-02-07 15:58:00,ETRM
+PH-2386,May,CRUDE,Arab Heavy,BUY,174000,2027-05-01,CFR,Fujairah,,2027-02-23,2027-02-25,Dated Brent,-0.88,BL month avg,10.0,Aramco Trading,2027-02-09 12:40:00,BROKER
+PH-2496,Feb,CRUDE,Murban,BUY,254000,2027-02-01,CFR,Ruwais,,2027-03-23,2027-03-26,OSP,-0.07,10 days around BL,5.0,Gunvor,2027-02-10 08:21:00,ETRM
+PH-2367,Jun,CRUDE,Oman,SELL,208000,2027-06-01,CIF,Mina Al Ahmadi,Chennai,2027-02-27,2027-03-03,Dated Brent,0.67,pricing month avg,10.0,BP Trading,2027-02-11 14:29:00,BROKER
+PH-2455,Mar,CRUDE,Arab Heavy,BUY,646000,2027-03-01,CIF,Ruwais,,2027-02-26,2027-03-01,Platts Dubai,1.51,pricing month avg,10.0,Petronas Trading,2027-02-12 09:47:00,ETRM
+PH-2309,Jan,CRUDE,Arab Heavy,BUY,539000,2027-01-01,DES,Fujairah,,2027-03-17,2027-03-20,Murban IFAD,0.99,BL month avg,5.0,Gulf Petro Trading,2027-02-13 16:34:00,BROKER
+PH-2201,Mar,CRUDE,Arab Light,BUY,500000,2027-03-01,FOB,Ras Tanura,,,,OSP,0.98,BL month avg,1.0,Aramco Trading,2027-03-01 10:00:00,ETRM
+PH-2206,Mar,PRODUCT,Gasoil 10ppm,SELL,300000,2027-03-01,CIF,Mina Al Ahmadi,Mumbai,,,Platts gasoline,0.4,BL month avg,2.0,Vitol,2027-03-02 15:00:00,ETRM
+PH-2202,Mar,CRUDE,Murban,BUY,300000,2027-03-01,FOB,Fujairah,,,,Dubai,0.97,BL month avg,5.0,ADNOC Trading,2027-03-03 11:30:00,ETRM
+PH-2203,Mar,CRUDE,Upper Zakum,BUY,400000,2027-03-01,FOB,Mina Al Ahmadi,,,,OSP,0.68,BL month avg,1.0,ADNOC Trading,2027-03-05 09:15:00,ETRM
+PH-2207,Mar,PRODUCT,Gasoline 92,SELL,200000,2027-03-01,CIF,Ras Tanura,Yokohama,,,Singapore gasoline,0.18,BL month avg,1.0,Trafigura,2027-03-06 11:00:00,ETRM
+PH-2204,Mar,CRUDE,Oman,BUY,350000,2027-03-01,FOB,Ras Tanura,,,,OSP,-0.06,BL month avg,5.0,Shell Trading,2027-03-08 14:00:00,ETRM
+PH-2208,Mar,PRODUCT,Jet A1,SELL,180000,2027-03-01,CIF,Fujairah,Ningbo,,,Platts gasoil,-0.31,BL month avg,1.0,Total Energies,2027-03-09 16:30:00,ETRM
+PH-2205,Mar,CRUDE,Dubai,BUY,250000,2027-03-01,FOB,Mina Al Ahmadi,,,,OSP,0.62,BL month avg,5.0,BP Trading,2027-03-10 10:45:00,ETRM
+PH-2280,Apr,CRUDE,Upper Zakum,BUY,600000,2027-04-01,FOB,Jebel Ali,,2027-04-05,2027-04-07,OSP,-0.1,BL month avg,2.0,ADNOC Trading,2027-03-15 08:10:00,ETRM
+PH-2288,Mar,PRODUCT,Gasoil 10ppm,SELL,480000,2027-03-01,CIF,Ruwais,Singapore,2027-03-23,2027-03-25,Platts gasoil,1.1,BL month avg,5.0,Shell Trading,2027-03-15 08:55:00,ETRM
+PH-2291,Mar,CRUDE,Arab Light,BUY,1000000,2027-03-01,FOB,Ras Tanura,,2027-03-20,2027-03-22,OSP,0.35,BL month avg,2.0,Aramco Trading,2027-03-15 09:40:00,ETRM
